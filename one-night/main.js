@@ -1,46 +1,19 @@
 /* "One Night" version.
-   - Fairy lights in the header: one bulb per section (every element with
-     data-label). Bulbs light up as you pass each section; the current one
-     glows brightest. Each bulb is also a link to its section.
+   - Header: a Valentine's heart fills blood red as you scroll through the
+     page, and beats once whenever you enter a new section; beside it, the
+     deck-style label of the section you're in.
    - The page's colour grade (body[data-phase]) follows the section in view.
-   - Polaroids turn over; reveal-on-scroll; section index overlay. */
+   - The invitation and the polaroids turn over; faces emerge from the dark;
+     reveal-on-scroll; section index overlay. */
 (function () {
   "use strict";
   var body = document.body;
   var phased = Array.prototype.slice.call(document.querySelectorAll("main [data-phase]"));
   var labelled = Array.prototype.slice.call(document.querySelectorAll("main [data-label]"));
-  var lights = document.querySelector(".lights");
+  var heart = document.querySelector(".heart");
   var hudLabel = document.querySelector(".hud__label");
 
-  /* ---------- Build the string of fairy lights ---------- */
-  var bulbs = labelled.map(function (sec) {
-    var a = document.createElement("a");
-    var heading = sec.querySelector("h2");
-    var name = sec.getAttribute("data-label") + (heading ? ": " + heading.textContent.trim() : "");
-    a.href = "#" + sec.id;
-    a.title = name;
-    a.setAttribute("aria-label", name);
-    lights.appendChild(a);
-    return a;
-  });
-
-  function drawWire() {
-    var old = lights.querySelector("svg");
-    if (old) old.remove();
-    if (!bulbs.length) return;
-    var w = bulbs[0].offsetWidth, n = bulbs.length, d = "M0 3";
-    for (var i = 0; i < n; i++) d += " Q" + (i * w + w / 2) + " 15 " + ((i + 1) * w) + " 3";
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("viewBox", "0 0 " + n * w + " 22");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    svg.appendChild(path);
-    lights.insertBefore(svg, lights.firstChild);
-  }
-  drawWire();
-
-  /* ---------- Scroll: current section, bulbs, colour grade ---------- */
+  /* ---------- Scroll: heart, current section, colour grade ---------- */
   var lastPhase = null, lastCurrent = -2, ticking = false;
   function topOf(el) { return el.getBoundingClientRect().top; }
 
@@ -61,24 +34,30 @@
       if (topOf(labelled[j]) <= probe) current = j;
     }
     if (atBottom) current = labelled.length - 1;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    heart.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : "0");
+
     if (current !== lastCurrent) {
-      bulbs.forEach(function (b, k) {
-        b.classList.toggle("is-on", k <= current);
-        b.classList.toggle("is-current", k === current);
-        if (k === current) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-      });
-      hudLabel.textContent = current >= 0 ? labelled[current].getAttribute("data-label") : "";
+      var label = current >= 0 ? labelled[current].getAttribute("data-label") : "";
+      if (hudLabel.textContent !== label) {
+        hudLabel.textContent = label;
+        if (lastCurrent !== -2 && label) {
+          heart.classList.remove("is-beating");
+          void heart.offsetWidth; // restart the beat animation
+          heart.classList.add("is-beating");
+        }
+      }
       lastCurrent = current;
     }
   }
 
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { drawWire(); onScroll(); });
+  window.addEventListener("resize", onScroll);
   update();
 
   /* ---------- Reveal on scroll ---------- */
-  var revealables = document.querySelectorAll(".reveal");
+  var revealables = document.querySelectorAll(".reveal, .emerge");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -88,6 +67,17 @@
     revealables.forEach(function (el) { io.observe(el); });
   } else {
     revealables.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- The invitation: turn it over ---------- */
+  var invite = document.querySelector(".invitation");
+  if (invite) {
+    invite.addEventListener("click", function () {
+      var on = invite.getAttribute("aria-pressed") !== "true";
+      invite.setAttribute("aria-pressed", String(on));
+      invite.querySelector(".invitation__front").setAttribute("aria-hidden", String(on));
+      invite.querySelector(".invitation__back").setAttribute("aria-hidden", String(!on));
+    });
   }
 
   /* ---------- Polaroids: turn over to see who plays them ---------- */

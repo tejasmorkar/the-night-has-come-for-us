@@ -59,8 +59,14 @@
     <span>The Night Has Come For Us</span>
   </a>
   <div class="hud__right">
-    <!-- Fairy lights: one bulb per section, lit as you pass it (built by main.js). -->
-    <nav class="lights" aria-label="Sections"></nav>
+    <!-- A Valentine's heart that fills, blood red, as the night goes on. -->
+    <span class="heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <defs><clipPath id="heart-shape"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/></clipPath></defs>
+        <g clip-path="url(#heart-shape)"><rect class="heart__fill" x="0" y="0" width="24" height="24"/></g>
+        <path class="heart__line" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/>
+      </svg>
+    </span>
     <span class="hud__label" aria-hidden="true"></span>
     <a class="hud__link" href="#contact">Contact</a>
     <button class="hud__menu" type="button" aria-expanded="false" aria-controls="index">Index</button>
@@ -80,11 +86,9 @@
     <li><a href="#statement"><span class="index__num">08 / Director's statement</span><span class="index__name">Normality is the joke.</span></a></li>
     <li><a href="#visual"><span class="index__num">09 / Visual language</span><span class="index__name">Gathering &middot; Outside &middot; Details</span></a></li>
     <li><a href="#production"><span class="index__num">10 / Production journey</span><span class="index__name">Made independently.</span></a></li>
-    <li><a href="#audience"><span class="index__num">11 / Audience</span><span class="index__name">For viewers who enjoy discomfort.</span></a></li>
-    <li><a href="#posters"><span class="index__num">12 / Campaign artwork</span><span class="index__name">Four expressions of the same night.</span></a></li>
-    <li><a href="#credits"><span class="index__num">13 / Cast &amp; crew</span><span class="index__name">The people behind the madness.</span></a></li>
-    <li><a href="#partnership"><span class="index__num">14 / Partnership</span><span class="index__name">The next chapter.</span></a></li>
-    <li><a href="#contact"><span class="index__num">15 / Contact</span><span class="index__name">Let's take this madness further.</span></a></li>
+    <li><a href="#posters"><span class="index__num">11 / Campaign artwork</span><span class="index__name">Four expressions of the same night.</span></a></li>
+    <li><a href="#credits"><span class="index__num">12 / Cast &amp; crew</span><span class="index__name">The people behind the madness.</span></a></li>
+    <li><a href="#contact"><span class="index__num">13 / Contact</span><span class="index__name">Let's take this madness further.</span></a></li>
   </ol>
 </nav>
 
@@ -109,6 +113,7 @@
         <a class="btn btn--ghost" href="https://www.imdb.com/title/tt45703847/" target="_blank" rel="noopener">IMDb</a>
       </div>
     </div>
+    <a class="hero__cue" href="#profile">Scroll</a>
   </section>
 
   <!-- 01 / Film profile -->
@@ -131,12 +136,20 @@
       </div>
       <div class="profile__art reveal">
         <a class="profile__poster" href="../assets/img/posters/poster-1-1600.webp" data-lightbox="key-art" data-caption="Key art"><img src="../assets/img/posters/poster-1-960.webp" srcset="../assets/img/posters/poster-1-480.webp 480w, ../assets/img/posters/poster-1-960.webp 960w, ../assets/img/posters/poster-1-1600.webp 1400w" sizes="(max-width: 880px) 80vw, 420px" width="1400" height="2100" alt="Poster: Raghav with devil horns, laughing, above Raman and Akku in a blaze of red" loading="lazy" decoding="async"></a>
-        <div class="invitation" aria-hidden="true">
-          <svg class="invitation__heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
-          <p class="invitation__pre">You're invited</p>
-          <p class="invitation__title">A Valentine's Eve reunion</p>
-          <p class="invitation__sub">One night. An apartment.</p>
-        </div>
+        <button class="invitation" type="button" aria-pressed="false" aria-label="A Valentine's Eve reunion invitation. Turn it over.">
+          <span class="invitation__inner">
+            <span class="invitation__face invitation__front">
+              <svg class="invitation__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              <span class="invitation__pre">You're invited</span>
+              <span class="invitation__title">A Valentine's Eve reunion</span>
+              <span class="invitation__sub">One night. An apartment.</span>
+              <span class="invitation__turn">Turn over &#8635;</span>
+            </span>
+            <span class="invitation__face invitation__back" aria-hidden="true">
+              <span class="invitation__back-title">An invitation to disaster.</span>
+            </span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -178,11 +191,13 @@
       <p class="label">04 / Synopsis</p>
       <h2 id="synopsis-h">An invitation <em>to disaster.</em></h2>
       <div class="synopsis reveal">
+        <div class="synopsis__cols">
         <p>What begins as an ordinary evening inside a beautifully decorated apartment soon reveals a disturbing reality. <b class="name">Raghav</b>, an unpredictable and ruthless criminal, is occupying the apartment under a false identity, while bodies are already piling up behind closed doors.</p>
         <p>His carefully maintained deception becomes increasingly difficult as visitors begin arriving, expecting to meet their friends for a Valentine's Eve gathering. Mistaking Raghav for the homeowner's brother, they settle in, unaware of the horrifying situation surrounding them.</p>
         <p>As the night progresses, Raghav navigates a series of bizarre encounters, uncomfortable conversations and increasingly dangerous situations, all while trying to conceal his dark reality. Meanwhile, his nervous criminal partner <b class="name">Raman</b> struggles with his own fears and ambitions, while their manipulative associate <b class="name">Akku</b> pulls the strings from a distance.</p>
         <p>With unexpected arrivals, twisted relationships, criminal rivalries and a growing trail of violence, the night spirals into an unpredictable chain of absurd events.</p>
         <p>In this world, nobody is quite what they seem, nobody is safe, and even death comes with a sense of dark irony.</p>
+        </div>
         <p class="synopsis__last">The night has come for us. And nobody is getting out untouched.</p>
       </div>
     </div>
@@ -220,7 +235,7 @@
       <h2 id="characters-h">The criminal <em>world.</em></h2>
       <div class="villains">
         <article class="villain">
-          <div class="still"><img src="../assets/img/characters/raghav-1280.webp" srcset="../assets/img/characters/raghav-640.webp 640w, ../assets/img/characters/raghav-1280.webp 1280w, ../assets/img/characters/raghav-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raghav, face smeared with blood, laughing" style="object-position: 100% center" loading="lazy" decoding="async"></div>
+          <div class="still emerge"><img src="../assets/img/characters/raghav-1280.webp" srcset="../assets/img/characters/raghav-640.webp 640w, ../assets/img/characters/raghav-1280.webp 1280w, ../assets/img/characters/raghav-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raghav, face smeared with blood, laughing" style="object-position: 100% center" loading="lazy" decoding="async"></div>
           <div>
             <h3 class="villain__name">Raghav</h3>
             <p class="villain__tag">the yamraj</p>
@@ -229,7 +244,7 @@
           </div>
         </article>
         <article class="villain">
-          <div class="still"><img src="../assets/img/characters/raman-1280.webp" srcset="../assets/img/characters/raman-640.webp 640w, ../assets/img/characters/raman-1280.webp 1280w, ../assets/img/characters/raman-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raman, a cigarette between his lips" style="object-position: 50% center" loading="lazy" decoding="async"></div>
+          <div class="still emerge"><img src="../assets/img/characters/raman-1280.webp" srcset="../assets/img/characters/raman-640.webp 640w, ../assets/img/characters/raman-1280.webp 1280w, ../assets/img/characters/raman-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raman, a cigarette between his lips" style="object-position: 50% center" loading="lazy" decoding="async"></div>
           <div>
             <h3 class="villain__name">Raman</h3>
             <p class="villain__tag">the gandu</p>
@@ -238,7 +253,7 @@
           </div>
         </article>
         <article class="villain">
-          <div class="still"><img src="../assets/img/characters/akku-1280.webp" srcset="../assets/img/characters/akku-640.webp 640w, ../assets/img/characters/akku-1280.webp 1280w, ../assets/img/characters/akku-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Akku, bathed in red light, eating alone" style="object-position: 75% center" loading="lazy" decoding="async"></div>
+          <div class="still emerge"><img src="../assets/img/characters/akku-1280.webp" srcset="../assets/img/characters/akku-640.webp 640w, ../assets/img/characters/akku-1280.webp 1280w, ../assets/img/characters/akku-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Akku, bathed in red light, eating alone" style="object-position: 75% center" loading="lazy" decoding="async"></div>
           <div>
             <h3 class="villain__name">Akku</h3>
             <p class="villain__tag">the mastermind</p>
@@ -367,11 +382,11 @@
     <div class="wrap">
       <p class="label">09 / Visual language</p>
       <h2 id="outside-h">The night <em>outside.</em></h2>
-      <div class="grid grid--2">
-        <a class="reveal" href="../assets/img/stills/still-17-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-17-1280.webp" srcset="../assets/img/stills/still-17-640.webp 640w, ../assets/img/stills/still-17-1280.webp 1280w, ../assets/img/stills/still-17-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A lone figure walks down a dark road under a blue streetlight" loading="lazy" decoding="async"></a>
-        <a class="reveal" href="../assets/img/stills/still-18-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-18-1280.webp" srcset="../assets/img/stills/still-18-640.webp 640w, ../assets/img/stills/still-18-1280.webp 1280w, ../assets/img/stills/still-18-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A man at a lit-up food cart late at night" loading="lazy" decoding="async"></a>
-        <a class="reveal" href="../assets/img/stills/still-19-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-19-1280.webp" srcset="../assets/img/stills/still-19-640.webp 640w, ../assets/img/stills/still-19-1280.webp 1280w, ../assets/img/stills/still-19-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Two men smoke on an empty street as a third walks towards them" loading="lazy" decoding="async"></a>
-        <a class="reveal" href="../assets/img/stills/still-23-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-23-1280.webp" srcset="../assets/img/stills/still-23-640.webp 640w, ../assets/img/stills/still-23-1280.webp 1280w, ../assets/img/stills/still-23-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Three people squeezed into the back seat of a car at night" loading="lazy" decoding="async"></a>
+      <div class="outside">
+        <a class="reveal a" href="../assets/img/stills/still-17-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-17-1280.webp" srcset="../assets/img/stills/still-17-640.webp 640w, ../assets/img/stills/still-17-1280.webp 1280w, ../assets/img/stills/still-17-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A lone figure walks down a dark road under a blue streetlight" loading="lazy" decoding="async"></a>
+        <a class="reveal b" href="../assets/img/stills/still-18-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-18-1280.webp" srcset="../assets/img/stills/still-18-640.webp 640w, ../assets/img/stills/still-18-1280.webp 1280w, ../assets/img/stills/still-18-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A man at a lit-up food cart late at night" style="object-position: 62% center" loading="lazy" decoding="async"></a>
+        <a class="reveal c" href="../assets/img/stills/still-19-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-19-1280.webp" srcset="../assets/img/stills/still-19-640.webp 640w, ../assets/img/stills/still-19-1280.webp 1280w, ../assets/img/stills/still-19-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Two men smoke on an empty street as a third walks towards them" loading="lazy" decoding="async"></a>
+        <a class="reveal d" href="../assets/img/stills/still-23-1920.webp" data-lightbox="outside"><img src="../assets/img/stills/still-23-1280.webp" srcset="../assets/img/stills/still-23-640.webp 640w, ../assets/img/stills/still-23-1280.webp 1280w, ../assets/img/stills/still-23-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Three people squeezed into the back seat of a car at night" loading="lazy" decoding="async"></a>
       </div>
     </div>
   </section>
@@ -412,26 +427,11 @@
     </div>
   </section>
 
-  <!-- 11 / Audience -->
-  <section class="chapter" id="audience" data-phase="blue" data-label="11 / Audience" aria-labelledby="audience-h">
-    <div class="wrap audience">
-      <div class="reveal">
-        <p class="label">11 / Audience</p>
-        <h2 id="audience-h">For viewers who <em>enjoy discomfort.</em></h2>
-        <dl class="made__list">
-          <div><dt>Primary</dt><dd>Gen Z and adult audiences drawn to dark comedy, crime and absurdist storytelling.</dd></div>
-          <div><dt>Secondary</dt><dd>Independent cinema audiences, film societies and genre-crossover viewers.</dd></div>
-          <div><dt>Positioning</dt><dd>A Hindi-language alternative to conventional crime thrillers.</dd></div>
-        </dl>
-      </div>
-      <a class="audience__poster reveal" href="../assets/img/posters/poster-3-1600.webp" data-lightbox="audience" data-caption="Starry night poster"><img src="../assets/img/posters/poster-3-960.webp" srcset="../assets/img/posters/poster-3-480.webp 480w, ../assets/img/posters/poster-3-960.webp 960w, ../assets/img/posters/poster-3-1600.webp 1024w" sizes="(max-width: 880px) 70vw, 380px" width="1024" height="1536" alt="Painted poster: a headless figure walks beneath a swirling, starry night sky" loading="lazy" decoding="async"></a>
-    </div>
-  </section>
 
-  <!-- 12 / Campaign artwork -->
-  <section class="chapter" id="posters" data-phase="black" data-label="12 / Campaign artwork" aria-labelledby="posters-h">
+  <!-- 11 / Campaign artwork -->
+  <section class="chapter" id="posters" data-phase="black" data-label="11 / Campaign artwork" aria-labelledby="posters-h">
     <div class="wrap">
-      <p class="label">12 / Campaign artwork</p>
+      <p class="label">11 / Campaign artwork</p>
       <h2 id="posters-h">Four expressions of <em>the same night.</em></h2>
       <div class="posters reveal">
         <a href="../assets/img/posters/poster-1-1600.webp" data-lightbox="posters" data-caption="Key art"><img src="../assets/img/posters/poster-1-960.webp" srcset="../assets/img/posters/poster-1-480.webp 480w, ../assets/img/posters/poster-1-960.webp 960w, ../assets/img/posters/poster-1-1600.webp 1400w" sizes="(max-width: 760px) 50vw, 290px" width="1400" height="2100" alt="Poster: Raghav with devil horns, laughing, above Raman and Akku in a blaze of red" loading="lazy" decoding="async"></a>
@@ -443,9 +443,9 @@
   </section>
 
   <!-- 13 / Cast & crew -->
-  <section class="chapter credits" id="credits" data-phase="black" data-label="13 / Cast &amp; crew" aria-labelledby="credits-h">
+  <section class="chapter credits" id="credits" data-phase="black" data-label="12 / Cast &amp; crew" aria-labelledby="credits-h">
     <div class="wrap">
-      <p class="label">13 / Cast &amp; crew</p>
+      <p class="label">12 / Cast &amp; crew</p>
       <h2 id="credits-h">The people behind <em>the madness.</em></h2>
       <dl class="roll">
         <div><dt>Writer, director, editor &amp; colourist</dt><dd><a href="https://www.imdb.com/name/nm13901826/" target="_blank" rel="noopener">Saurabh Sudhir Doke</a></dd></div>
@@ -488,23 +488,11 @@
     </div>
   </section>
 
-  <!-- 14 / Partnership -->
-  <section class="chapter" id="partnership" data-phase="black" data-label="14 / Partnership" aria-labelledby="partnership-h">
-    <div class="wrap">
-      <p class="label">14 / Partnership</p>
-      <h2 id="partnership-h">The next <em>chapter.</em></h2>
-      <div class="pillars reveal">
-        <div><h3>Distribution</h3><p>OTT licensing, sales representation and alternative screenings.</p></div>
-        <div><h3>Collaboration</h3><p>Producers, production houses and creative industry partners.</p></div>
-        <div><h3>Future investment</h3><p>Development and production backing for upcoming projects.</p></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 15 / Contact -->
-  <section class="chapter" id="contact" data-phase="red" data-label="15 / Contact" aria-labelledby="contact-h">
+  <!-- 13 / Contact -->
+  <section class="chapter" id="contact" data-phase="red" data-label="13 / Contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <p class="label">15 / Contact</p>
+      <p class="label">13 / Contact</p>
       <h2 id="contact-h">Let's take this <em>madness further.</em></h2>
       <div class="press-grid">
         <dl class="contact">

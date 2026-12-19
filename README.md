@@ -8,7 +8,7 @@ This is currently a **draft with two design directions** for review:
 |---|---|
 | `/` (`index.html`) | Review page linking to both versions (marked `noindex`). Replace it at launch. |
 | `/classic/` | **Version A, Classic.** The director's deck as a clean, fast page, in the deck's own look and order. |
-| `/one-night/` | **Version B, One Night.** The same deck sequence with more atmosphere: the colour grade follows the film's palettes as you scroll, fairy lights in the header mark the sections, and the faces of the night are polaroids that turn over to show the actor. |
+| `/one-night/` | **Version B, One Night.** The same deck sequence with more atmosphere: the colour grade follows the film's palettes as you scroll, a Valentine's heart in the header fills blood red as you scroll, and the faces of the night are polaroids that turn over to show the actor. |
 
 Both versions are plain static HTML, CSS and JS, with no build step and no framework. They share `assets/` (images, fonts, the press kit and `assets/js/common.js`).
 

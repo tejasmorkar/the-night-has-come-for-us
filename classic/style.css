@@ -249,7 +249,7 @@ html.lightbox-open { overflow: hidden; }
 .card__actor a { color: var(--text); }
 .face span { font-size: .9rem; color: var(--text); }
 
-/* ---------- Deck sections: film profile, treatment, audience, partnership ---------- */
+/* ---------- Deck sections: film profile, treatment ---------- */
 .bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
 .bullets li { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--cream); padding-left: 1.5rem; position: relative; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--red-bright); }
@@ -259,9 +259,5 @@ html.lightbox-open { overflow: hidden; }
 .beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 2rem); }
 .beats h3 { color: var(--red-bright); margin: 1.3rem 0 .5rem; font-size: 1.15rem; letter-spacing: .08em; }
 .beats p { margin: 0; font-size: 1.1rem; color: var(--cream); }
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
-.pillars div { border-top: 4px solid var(--red); padding-top: 1.3rem; }
-.pillars h3 { color: var(--red-bright); font-size: 1.15rem; letter-spacing: .08em; margin-bottom: .8rem; }
-.pillars p { margin: 0; font-size: 1.15rem; color: var(--cream); }
 .press > div h3 { margin-bottom: 1rem; }
-@media (max-width: 860px) { .beats, .pillars { grid-template-columns: 1fr; } .faces { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .beats { grid-template-columns: 1fr; } .faces { grid-template-columns: repeat(2, 1fr); } }
