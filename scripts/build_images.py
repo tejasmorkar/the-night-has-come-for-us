@@ -2,11 +2,14 @@
 """Build the web-ready images for both site versions.
 
 Usage:
-    python3 scripts/build_images.py <source_dir> [--bts <dir_of_bts_pngs>]
+    python3 scripts/build_images.py <source_dir> [--bts <dir>] [--deck <dir>]
 
 <source_dir> is the unzipped "website" folder from the production's Google
-Drive (film stills, character stills, posters, logos). Output goes to
-assets/img/ and assets/press/. Re-run whenever the source images change.
+Drive (film stills, character stills, posters, logos). --bts and --deck are
+folders of images extracted from the pitch deck PDF (pdfimages -j): the
+behind-the-scenes photos (page 14) and the slide images that are not in the
+Drive folder (see DECK_ONLY). Output goes to assets/img/ and assets/press/.
+Re-run whenever the source images change.
 """
 import argparse
 import re
@@ -35,6 +38,23 @@ CHARACTERS = {
     "sana.jpg": "sana",
     "viraj.jpg": "viraj",
 }
+# Stills kept off the site and out of the press kit: they show the film's
+# ending (the deck's "Breakdown" slide) or its violence.
+EXCLUDED_STILLS = {20, 21, 22}
+
+# Slide images that exist only in the pitch deck, by pdfimages file name.
+DECK_ONLY = {
+    "p03-002.jpg": "logline-room",      # 02 / Logline
+    "p03-007.jpg": "logline-mask",      # 02 / Logline
+    "p05-002.jpg": "setup",             # 04 / Treatment: The setup
+    "p05-004.jpg": "other-world",       # 04 / Treatment: The other world
+    "p08-004.jpg": "kabir-2",           # 06 / Faces of the night
+    "p08-010.jpg": "arrivals",          # 06 / Faces of the night
+    "p08-011.jpg": "doorstep",          # 06 / Faces of the night
+    "p11-012.jpg": "gathering-room",    # 09 / The warmth of a gathering
+    "p11-013.jpg": "gathering-bottle",  # 09 / The warmth of a gathering
+}
+
 POSTERS = {
     "Poster 1.png": "poster-1",  # horned-devil key art
     "poster 2.png": "poster-2",  # B&W Hindi-text art
@@ -101,6 +121,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("source")
     ap.add_argument("--bts", help="folder of behind-the-scenes images")
+    ap.add_argument("--deck", help="folder of images extracted from the pitch deck")
     args = ap.parse_args()
     src = Path(args.source)
 
@@ -112,6 +133,8 @@ def main():
     # Film stills
     for f in sorted(src.glob("film stills *.jpg")):
         n = int(re.search(r"(\d+)", f.stem).group(1))
+        if n in EXCLUDED_STILLS:
+            continue
         name = f"still-{n:02d}"
         img = trim_dark_bars(Image.open(f).convert("RGB"))
         build_responsive(img, name, STILL_WIDTHS, "stills")
@@ -151,6 +174,12 @@ def main():
         shots = [im for im in shots if im.width >= 200 and im.height >= 200]
         for i, img in enumerate(shots, 1):
             save_webp(img, OUT / "bts" / f"bts-{i}.webp")
+
+    # Slide images that exist only in the deck (lower resolution)
+    if args.deck:
+        for fname, name in DECK_ONLY.items():
+            img = Image.open(Path(args.deck) / fname).convert("RGB")
+            build_responsive(img, name, (640, 1280), "deck")
 
     # Open Graph share image (1200x630): banner + title
     banner = Image.open(src / "poster 5.png").convert("RGB")

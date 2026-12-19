@@ -7,8 +7,8 @@ This is currently a **draft with two design directions** for review:
 | Path | What it is |
 |---|---|
 | `/` (`index.html`) | Review page linking to both versions (marked `noindex`). Replace it at launch. |
-| `/classic/` | **Version A, Classic.** Clean, fast, follows the pitch deck's look. |
-| `/one-night/` | **Version B, One Night.** Scrolling is the night passing: a clock runs from 8 PM to dawn and the colour grade follows the film's palettes. Includes a polaroid guest list where Raghav's photo turns over. |
+| `/classic/` | **Version A, Classic.** The director's deck as a clean, fast page, in the deck's own look and order. |
+| `/one-night/` | **Version B, One Night.** The same deck sequence with more atmosphere: the colour grade follows the film's palettes as you scroll, fairy lights in the header mark the sections, and the faces of the night are polaroids that turn over to show the actor. |
 
 Both versions are plain static HTML, CSS and JS, with no build step and no framework. They share `assets/` (images, fonts, the press kit and `assets/js/common.js`).
 
@@ -38,10 +38,10 @@ scripts/build_images.py regenerates assets/img and the press kit from the origin
 The originals (from the production's Google Drive) are not committed because they are about 60 MB. To regenerate the web images and press kit after any change:
 
 ```bash
-python3 scripts/build_images.py "/path/to/website" --bts /path/to/bts-images
+python3 scripts/build_images.py "/path/to/website" --bts /path/to/bts --deck /path/to/deck-images
 ```
 
-`/path/to/website` is the unzipped Drive folder. The script needs Pillow and NumPy. It writes responsive WebP renditions (640/1280/1920 px for stills), transparent logos, the social share image (`og-image.jpg`), favicons and the press kit ZIP. The behind-the-scenes photos were extracted from page 14 of the pitch deck and are low resolution.
+`/path/to/website` is the unzipped Drive folder. The script needs Pillow and NumPy. It writes responsive WebP renditions (640/1280/1920 px for stills), transparent logos, the social share image (`og-image.jpg`), favicons and the press kit ZIP. `--bts` and `--deck` are folders of images extracted from the pitch deck PDF with `pdfimages -j`: the behind-the-scenes photos (page 14) and the slide images that are not in the Drive folder (listed in `DECK_ONLY` in the script). These are lower resolution. Stills 20 to 22 are deliberately left out (`EXCLUDED_STILLS`) because they give away the ending.
 
 Image tags in the HTML list every rendition in `srcset`. When adding a new still, copy an existing `<img>` and change the file names.
 

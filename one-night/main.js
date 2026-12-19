@@ -1,103 +1,97 @@
 /* "One Night" version.
-   - The clock in the corner runs from 8:00 PM to 6:12 AM as you scroll.
-     Each chapter carries data-time (minutes past midnight of the evening,
-     e.g. "24:30" = 12:30 AM); the clock interpolates between them.
-   - The page's colour grade (body[data-phase]) follows the chapter in view.
-   - Polaroids flip; reveal-on-scroll; chapter index overlay. */
+   - Fairy lights in the header: one bulb per section (every element with
+     data-label). Bulbs light up as you pass each section; the current one
+     glows brightest. Each bulb is also a link to its section.
+   - The page's colour grade (body[data-phase]) follows the section in view.
+   - Polaroids turn over; reveal-on-scroll; section index overlay. */
 (function () {
   "use strict";
   var body = document.body;
-  var chapters = Array.prototype.slice.call(document.querySelectorAll("[data-time]"));
-  var hh = document.querySelector(".clock .hh");
-  var mm = document.querySelector(".clock .mm");
-  var ap = document.querySelector(".clock .ap");
-  var line = document.querySelector(".night-line");
-  var anchors = [];
+  var phased = Array.prototype.slice.call(document.querySelectorAll("main [data-phase]"));
+  var labelled = Array.prototype.slice.call(document.querySelectorAll("main [data-label]"));
+  var lights = document.querySelector(".lights");
+  var hudLabel = document.querySelector(".hud__label");
 
-  function toMinutes(t) { var p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  /* ---------- Build the string of fairy lights ---------- */
+  var bulbs = labelled.map(function (sec) {
+    var a = document.createElement("a");
+    var heading = sec.querySelector("h2");
+    var name = sec.getAttribute("data-label") + (heading ? ": " + heading.textContent.trim() : "");
+    a.href = "#" + sec.id;
+    a.title = name;
+    a.setAttribute("aria-label", name);
+    lights.appendChild(a);
+    return a;
+  });
 
-  function measure() {
-    var y = window.scrollY;
-    anchors = chapters.map(function (el) {
-      return { top: el.getBoundingClientRect().top + y, min: toMinutes(el.getAttribute("data-time")), phase: el.getAttribute("data-phase"), el: el };
-    });
+  function drawWire() {
+    var old = lights.querySelector("svg");
+    if (old) old.remove();
+    if (!bulbs.length) return;
+    var w = bulbs[0].offsetWidth, n = bulbs.length, d = "M0 3";
+    for (var i = 0; i < n; i++) d += " Q" + (i * w + w / 2) + " 15 " + ((i + 1) * w) + " 3";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("viewBox", "0 0 " + n * w + " 22");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+    lights.insertBefore(svg, lights.firstChild);
   }
+  drawWire();
 
-  function format(total) {
-    total = Math.round(total) % (24 * 60);
-    var h = Math.floor(total / 60), m = total % 60;
-    var suffix = h >= 12 ? "PM" : "AM";
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return [String(h12).padStart(2, "0"), String(m).padStart(2, "0"), suffix];
-  }
+  /* ---------- Scroll: current section, bulbs, colour grade ---------- */
+  var lastPhase = null, lastCurrent = -2, ticking = false;
+  function topOf(el) { return el.getBoundingClientRect().top; }
 
-  var lastPhase = null, ticking = false;
   function update() {
     ticking = false;
-    if (!anchors.length) return;
-    var docH = document.documentElement.scrollHeight;
-    var atBottom = window.scrollY + window.innerHeight >= docH - 4;
-    var probe = window.scrollY + window.innerHeight * 0.5;
+    var probe = window.innerHeight * 0.5;
+    var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
 
-    // Clock: interpolate between the chapter anchors around the probe line.
-    var minutes, phase = anchors[0].phase;
-    if (atBottom) {
-      minutes = anchors[anchors.length - 1].min;
-      phase = anchors[anchors.length - 1].phase;
-    } else {
-      minutes = anchors[0].min;
-      for (var i = 0; i < anchors.length; i++) {
-        var a = anchors[i], b = anchors[i + 1];
-        if (probe >= a.top) {
-          phase = a.phase;
-          if (b && probe < b.top) {
-            var f = (probe - a.top) / Math.max(1, b.top - a.top);
-            minutes = a.min + f * (b.min - a.min);
-          } else {
-            minutes = a.min;
-          }
-        }
-      }
+    var phase = "dark";
+    for (var i = 0; i < phased.length; i++) {
+      if (topOf(phased[i]) <= probe) phase = phased[i].getAttribute("data-phase");
     }
-    var t = format(minutes);
-    if (hh.textContent !== t[0]) hh.textContent = t[0];
-    if (mm.textContent !== t[1]) mm.textContent = t[1];
-    if (ap.textContent !== t[2]) ap.textContent = t[2];
+    if (atBottom && phased.length) phase = phased[phased.length - 1].getAttribute("data-phase");
+    if (phase !== lastPhase) { body.setAttribute("data-phase", phase); lastPhase = phase; }
 
-    var start = anchors[0].min, end = anchors[anchors.length - 1].min;
-    if (line) line.style.setProperty("--p", ((minutes - start) / (end - start)).toFixed(4));
-
-    if (phase !== lastPhase) {
-      body.setAttribute("data-phase", phase);
-      lastPhase = phase;
+    var current = -1;
+    for (var j = 0; j < labelled.length; j++) {
+      if (topOf(labelled[j]) <= probe) current = j;
+    }
+    if (atBottom) current = labelled.length - 1;
+    if (current !== lastCurrent) {
+      bulbs.forEach(function (b, k) {
+        b.classList.toggle("is-on", k <= current);
+        b.classList.toggle("is-current", k === current);
+        if (k === current) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+      hudLabel.textContent = current >= 0 ? labelled[current].getAttribute("data-label") : "";
+      lastCurrent = current;
     }
   }
 
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { measure(); onScroll(); });
-  window.addEventListener("load", function () { measure(); update(); });
-  measure(); update();
-  // Images loading late can shift chapter positions; re-measure as they arrive.
-  document.querySelectorAll("img").forEach(function (img) {
-    if (!img.complete) img.addEventListener("load", function () { measure(); onScroll(); }, { once: true });
-  });
+  window.addEventListener("resize", function () { drawWire(); onScroll(); });
+  update();
 
-  /* Reveal on scroll */
-  var revealables = document.querySelectorAll(".reveal, .villain");
+  /* ---------- Reveal on scroll ---------- */
+  var revealables = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
     revealables.forEach(function (el) { io.observe(el); });
   } else {
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* Polaroids: turn over */
-  document.querySelectorAll(".polaroid").forEach(function (p) {
+  /* ---------- Polaroids: turn over to see who plays them ---------- */
+  document.querySelectorAll("button.polaroid").forEach(function (p) {
     var front = p.querySelector(".polaroid__front");
     var back = p.querySelector(".polaroid__back");
     p.addEventListener("click", function () {
@@ -108,7 +102,7 @@
     });
   });
 
-  /* Chapter index overlay */
+  /* ---------- Section index overlay ---------- */
   var menuBtn = document.querySelector(".hud .hud__menu");
   var index = document.getElementById("index");
   var closeBtn = index.querySelector(".index__close");
