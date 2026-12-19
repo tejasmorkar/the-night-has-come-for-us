@@ -1,7 +1,7 @@
 /* "One Night" version.
-   - Header: a Valentine's heart fills blood red as you scroll through the
-     page, and beats once whenever you enter a new section; beside it, the
-     deck-style label of the section you're in.
+   - Header: no icon on the cover; from the first section on, one small
+     filled icon that changes with each section (data-icon on the section),
+     beside the deck-style label of the section you're in.
    - The page's colour grade (body[data-phase]) follows the section in view.
    - The invitation and the polaroids turn over; faces emerge from the dark;
      reveal-on-scroll; section index overlay. */
@@ -10,10 +10,11 @@
   var body = document.body;
   var phased = Array.prototype.slice.call(document.querySelectorAll("main [data-phase]"));
   var labelled = Array.prototype.slice.call(document.querySelectorAll("main [data-label]"));
-  var heart = document.querySelector(".heart");
+  var sigil = document.querySelector(".sigil");
+  var sigilUse = sigil.querySelector("use");
   var hudLabel = document.querySelector(".hud__label");
 
-  /* ---------- Scroll: heart, current section, colour grade ---------- */
+  /* ---------- Scroll: section icon, current section, colour grade ---------- */
   var lastPhase = null, lastCurrent = -2, ticking = false;
   function topOf(el) { return el.getBoundingClientRect().top; }
 
@@ -34,18 +35,15 @@
       if (topOf(labelled[j]) <= probe) current = j;
     }
     if (atBottom) current = labelled.length - 1;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    heart.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : "0");
-
     if (current !== lastCurrent) {
-      var label = current >= 0 ? labelled[current].getAttribute("data-label") : "";
-      if (hudLabel.textContent !== label) {
-        hudLabel.textContent = label;
-        if (lastCurrent !== -2 && label) {
-          heart.classList.remove("is-beating");
-          void heart.offsetWidth; // restart the beat animation
-          heart.classList.add("is-beating");
-        }
+      var sec = current >= 0 ? labelled[current] : null;
+      hudLabel.textContent = sec ? sec.getAttribute("data-label") : "";
+      sigil.classList.toggle("is-shown", !!sec);
+      if (sec) {
+        sigilUse.setAttribute("href", "#i-" + sec.getAttribute("data-icon"));
+        sigil.classList.remove("is-changing");
+        void sigil.offsetWidth; // restart the swap animation
+        sigil.classList.add("is-changing");
       }
       lastCurrent = current;
     }

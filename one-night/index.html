@@ -50,6 +50,25 @@
 </script>
 </head>
 <body data-phase="dark">
+<!-- One small icon per section, shown in the header (see main.js). -->
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="i-invite" viewBox="0 0 24 24"><path d="M2 7.6V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7.6l-10 6.6z"/><path d="M2.7 5.3 12 11.4l9.3-6.1A1 1 0 0 0 21 5H3a1 1 0 0 0-.3.3z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 7a5 5 0 1 0 4.58 7H14v2h2.2v-2h1.6v3h2.4v-3H22v-4h-9.92A5 5 0 0 0 7.5 7zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 6 6 4-6 4z"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 9c0-1.5 1.2-2 2.5-2 2.5 0 4 1.2 7.5 1.2S17 7 19.5 7C20.8 7 22 7.5 22 9c0 4-2.5 7-5.5 7-2.2 0-3.3-1.8-4.5-1.8S9.7 16 7.5 16C4.5 16 2 13 2 9zm3.5 1.6a2 1.3 0 1 0 4 0 2 1.3 0 1 0-4 0zm9 0a2 1.3 0 1 0 4 0 2 1.3 0 1 0-4 0z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a1 1 0 0 1 1 1v17H5V3a1 1 0 0 1 1-1zm9 9.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/><path d="M3 20.5h18V22H3z"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M12 9.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M5.8 13.8C3.4 10.9 2.8 6.6 4 2.5c1 3.4 3 6 5.8 7.7z"/><path d="M18.2 13.8C20.6 10.9 21.2 6.6 20 2.5c-1 3.4-3 6-5.8 7.7z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 2.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+  <symbol id="i-comedy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16v8c0 5.5-3.6 10-8 10S4 16.5 4 11zm3.2 5a1.5 1 0 1 0 3 0 1.5 1 0 1 0-3 0zm6.6 0a1.5 1 0 1 0 3 0 1.5 1 0 1 0-3 0zM7.5 12.5h9c0 2.6-2 4.5-4.5 4.5s-4.5-1.9-4.5-4.5z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M2 11a6 6 0 0 1 6-6v2a4 4 0 0 0-4 4h5v8H2z"/><path d="M13 11a6 6 0 0 1 6-6v2a4 4 0 0 0-4 4h5v8h-7z"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M12 2c1.8 2.2 2.8 3.8 2.8 5.2A2.8 2.8 0 0 1 12 10a2.8 2.8 0 0 1-2.8-2.8C9.2 5.8 10.2 4.2 12 2z"/><path d="M9 11.5h6V20H9z"/><path d="M6 20.5h12V22H6z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5c3.5 4.6 6.5 8.4 6.5 12a6.5 6.5 0 0 1-13 0c0-3.6 3-7.4 6.5-12z"/></symbol>
+  <symbol id="i-camcorder" viewBox="0 0 24 24"><path d="M3 7h11a2 2 0 0 1 2 2v1.5l4.5-3v9l-4.5-3V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-poster" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v20H5zm2 2v16h10V4zm1 14 3-4 2 2.5 1.5-1.5L16 18zm6-11.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm0 11a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM6.5 9.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm11 0a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM12 10.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 11.2 21.5 3l-3.8 18-6-4.6-3 3v-5.2l8.8-7.7-10.6 6.3z"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true"></div>
 
@@ -59,14 +78,8 @@
     <span>The Night Has Come For Us</span>
   </a>
   <div class="hud__right">
-    <!-- A Valentine's heart that fills, blood red, as the night goes on. -->
-    <span class="heart" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <defs><clipPath id="heart-shape"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/></clipPath></defs>
-        <g clip-path="url(#heart-shape)"><rect class="heart__fill" x="0" y="0" width="24" height="24"/></g>
-        <path class="heart__line" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/>
-      </svg>
-    </span>
+    <!-- An icon for the section you're in: hidden on the cover, then it changes section by section. -->
+    <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24"><use href=""/></svg></span>
     <span class="hud__label" aria-hidden="true"></span>
     <a class="hud__link" href="#contact">Contact</a>
     <button class="hud__menu" type="button" aria-expanded="false" aria-controls="index">Index</button>
@@ -117,7 +130,7 @@
   </section>
 
   <!-- 01 / Film profile -->
-  <section class="chapter" id="profile" data-phase="warm" data-label="01 / Film profile" aria-labelledby="profile-h">
+  <section class="chapter" id="profile" data-icon="invite" data-phase="warm" data-label="01 / Film profile" aria-labelledby="profile-h">
     <div class="wrap profile">
       <div class="reveal">
         <p class="label">01 / Film profile</p>
@@ -155,7 +168,7 @@
   </section>
 
   <!-- 02 / Logline -->
-  <section class="chapter" id="logline" data-phase="warm" data-label="02 / Logline" aria-labelledby="logline-h">
+  <section class="chapter" id="logline" data-icon="key" data-phase="warm" data-label="02 / Logline" aria-labelledby="logline-h">
     <div class="wrap split">
       <div class="reveal">
         <p class="label">02 / Logline</p>
@@ -170,7 +183,7 @@
   </section>
 
   <!-- 03 / Trailer -->
-  <section class="chapter" id="trailer" data-phase="warm" data-label="03 / Trailer" aria-labelledby="trailer-h">
+  <section class="chapter" id="trailer" data-icon="play" data-phase="warm" data-label="03 / Trailer" aria-labelledby="trailer-h">
     <div class="wrap">
       <p class="label">03 / Trailer</p>
       <h2 id="trailer-h">Glimpses of <em>Madnesss.</em></h2>
@@ -186,7 +199,7 @@
   </section>
 
   <!-- 04 / Synopsis -->
-  <section class="chapter" id="synopsis" data-phase="warm" data-label="04 / Synopsis" aria-labelledby="synopsis-h">
+  <section class="chapter" id="synopsis" data-icon="mask" data-phase="warm" data-label="04 / Synopsis" aria-labelledby="synopsis-h">
     <div class="wrap">
       <p class="label">04 / Synopsis</p>
       <h2 id="synopsis-h">An invitation <em>to disaster.</em></h2>
@@ -204,7 +217,7 @@
   </section>
 
   <!-- 05 / Treatment -->
-  <section class="chapter" id="treatment" data-phase="black" data-label="05 / Treatment" aria-labelledby="treatment-h">
+  <section class="chapter" id="treatment" data-icon="door" data-phase="black" data-label="05 / Treatment" aria-labelledby="treatment-h">
     <div class="wrap">
       <p class="label">05 / Treatment</p>
       <h2 id="treatment-h">The setup <em>&amp; collision.</em></h2>
@@ -229,7 +242,7 @@
   </section>
 
   <!-- 06 / Characters: The criminal world -->
-  <section class="chapter" id="characters" data-phase="red" data-label="06 / Characters" aria-labelledby="characters-h">
+  <section class="chapter" id="characters" data-icon="horns" data-phase="red" data-label="06 / Characters" aria-labelledby="characters-h">
     <div class="wrap">
       <p class="label">06 / Characters</p>
       <h2 id="characters-h">The criminal <em>world.</em></h2>
@@ -266,7 +279,7 @@
   </section>
 
   <!-- 06 / Characters: Faces of the night -->
-  <section class="chapter" id="faces" data-phase="warm" data-label="06 / Characters" aria-labelledby="faces-h">
+  <section class="chapter" id="faces" data-icon="camera" data-phase="warm" data-label="06 / Characters" aria-labelledby="faces-h">
     <div class="wrap">
       <p class="label">06 / Characters</p>
       <h2 id="faces-h">Faces of <em>the night.</em></h2>
@@ -276,7 +289,7 @@
           <span class="bulb" style="--x:.03"></span><span class="bulb" style="--x:.12"></span><span class="bulb" style="--x:.21"></span><span class="bulb" style="--x:.3"></span><span class="bulb" style="--x:.39"></span><span class="bulb" style="--x:.48"></span><span class="bulb" style="--x:.57"></span><span class="bulb" style="--x:.66"></span><span class="bulb" style="--x:.75"></span><span class="bulb" style="--x:.84"></span><span class="bulb" style="--x:.93"></span>
         </div>
         <ul class="guest-list">
-          <li style="--x:.083">
+          <li style="--x:.1">
             <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-4deg">
               <span class="polaroid__inner">
                 <span class="polaroid__face polaroid__front"><img src="../assets/img/stills/still-10-1280.webp" srcset="../assets/img/stills/still-10-640.webp 640w, ../assets/img/stills/still-10-1280.webp 1280w, ../assets/img/stills/still-10-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Harsh and Heenu curled up together on a red sofa" style="object-position: 90% center" loading="lazy" decoding="async"><span class="polaroid__cap">Harsh &amp; Heenu</span><span class="polaroid__flip">Flip &#8635;</span></span>
@@ -284,7 +297,7 @@
               </span>
             </button>
           </li>
-          <li style="--x:.25">
+          <li style="--x:.3">
             <button class="polaroid" type="button" aria-pressed="false" style="--tilt:3deg">
               <span class="polaroid__inner">
                 <span class="polaroid__face polaroid__front"><img src="../assets/img/characters/sana-1280.webp" srcset="../assets/img/characters/sana-640.webp 640w, ../assets/img/characters/sana-1280.webp 1280w, ../assets/img/characters/sana-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Sana, on the phone in a dark doorway, hand over her mouth" style="object-position: 0% center" loading="lazy" decoding="async"><span class="polaroid__cap">Sana</span><span class="polaroid__flip">Flip &#8635;</span></span>
@@ -292,7 +305,7 @@
               </span>
             </button>
           </li>
-          <li style="--x:.417">
+          <li style="--x:.5">
             <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-2deg">
               <span class="polaroid__inner">
                 <span class="polaroid__face polaroid__front"><img src="../assets/img/deck/kabir-2-1280.webp" srcset="../assets/img/deck/kabir-2-640.webp 640w, ../assets/img/deck/kabir-2-1280.webp 939w" sizes="(max-width: 880px) 62vw, 200px" width="939" height="469" alt="Kabir, laughing, hand on his heart" style="object-position: 38% center" loading="lazy" decoding="async"><span class="polaroid__cap">Kabir</span><span class="polaroid__flip">Flip &#8635;</span></span>
@@ -300,7 +313,7 @@
               </span>
             </button>
           </li>
-          <li style="--x:.583">
+          <li style="--x:.7">
             <button class="polaroid" type="button" aria-pressed="false" style="--tilt:4deg">
               <span class="polaroid__inner">
                 <span class="polaroid__face polaroid__front"><img src="../assets/img/characters/viraj-1280.webp" srcset="../assets/img/characters/viraj-640.webp 640w, ../assets/img/characters/viraj-1280.webp 1280w, ../assets/img/characters/viraj-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Viraj, hands folded, smiling" style="object-position: 60% center" loading="lazy" decoding="async"><span class="polaroid__cap">Viraj</span><span class="polaroid__flip">Flip &#8635;</span></span>
@@ -308,19 +321,13 @@
               </span>
             </button>
           </li>
-          <li style="--x:.75">
-            <div class="polaroid" style="--tilt:-3deg">
+          <li style="--x:.9">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-3deg">
               <span class="polaroid__inner">
-                <span class="polaroid__face polaroid__front"><img src="../assets/img/deck/arrivals-1280.webp" srcset="../assets/img/deck/arrivals-640.webp 640w, ../assets/img/deck/arrivals-1280.webp 939w" sizes="(max-width: 880px) 62vw, 200px" width="939" height="469" alt="Four guests arrive along the apartment corridor" style="object-position: 40% center" loading="lazy" decoding="async"><span class="polaroid__cap">&nbsp;</span></span>
+                <span class="polaroid__face polaroid__front"><img src="../assets/img/deck/arrivals-1280.webp" srcset="../assets/img/deck/arrivals-640.webp 640w, ../assets/img/deck/arrivals-1280.webp 939w" sizes="(max-width: 880px) 62vw, 230px" width="939" height="469" alt="Abhishek, Prajakta, Ashwin and Naina arrive along the apartment corridor" style="object-position: 40% center" loading="lazy" decoding="async"><span class="polaroid__cap polaroid__cap--group">Abhishek, Prajakta, Ashwin &amp; Naina</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Abhishek, Prajakta,<br>Ashwin &amp; Naina</span><span class="polaroid__played">Played by</span><span class="polaroid__actor polaroid__actor--group">Aman Mujawar, Prarthanaa Munde, Anurag Awasthi &amp; Dhanashree Jamkar</span></span>
               </span>
-            </div>
-          </li>
-          <li style="--x:.917">
-            <div class="polaroid" style="--tilt:2deg">
-              <span class="polaroid__inner">
-                <span class="polaroid__face polaroid__front"><img src="../assets/img/deck/doorstep-1280.webp" srcset="../assets/img/deck/doorstep-640.webp 640w, ../assets/img/deck/doorstep-1280.webp 930w" sizes="(max-width: 880px) 62vw, 200px" width="930" height="465" alt="A smiling older man in a face mask at the apartment door" style="object-position: 22% center" loading="lazy" decoding="async"><span class="polaroid__cap">&nbsp;</span></span>
-              </span>
-            </div>
+            </button>
           </li>
         </ul>
         <p class="guests-hint">Tap a photo to see who plays them</p>
@@ -329,7 +336,7 @@
   </section>
 
   <!-- 07 / Tone & themes -->
-  <section class="chapter" id="tone" data-phase="red" data-label="07 / Tone &amp; themes" aria-labelledby="tone-h">
+  <section class="chapter" id="tone" data-icon="comedy" data-phase="red" data-label="07 / Tone &amp; themes" aria-labelledby="tone-h">
     <div class="wrap split">
       <div class="reveal">
         <p class="label">07 / Tone &amp; themes</p>
@@ -345,7 +352,7 @@
   </section>
 
   <!-- 08 / Director's statement -->
-  <section class="chapter" id="statement" data-phase="black" data-label="08 / Director's statement" aria-labelledby="statement-h">
+  <section class="chapter" id="statement" data-icon="quote" data-phase="black" data-label="08 / Director's statement" aria-labelledby="statement-h">
     <div class="wrap statement">
       <p class="label">08 / Director's statement</p>
       <h2 id="statement-h">Normality is <em>the joke.</em></h2>
@@ -360,7 +367,7 @@
   </section>
 
   <!-- 09 / Visual language -->
-  <section class="chapter" id="visual" data-phase="warm" data-label="09 / Visual language" aria-labelledby="visual-h">
+  <section class="chapter" id="visual" data-icon="candle" data-phase="warm" data-label="09 / Visual language" aria-labelledby="visual-h">
     <div class="wrap">
       <p class="label">09 / Visual language</p>
       <h2 id="visual-h">The warmth of <em>a gathering.</em></h2>
@@ -378,7 +385,7 @@
     </div>
   </section>
 
-  <section class="chapter chapter--tight" id="outside" data-phase="blue" data-label="09 / Visual language" aria-labelledby="outside-h">
+  <section class="chapter chapter--tight" id="outside" data-icon="moon" data-phase="blue" data-label="09 / Visual language" aria-labelledby="outside-h">
     <div class="wrap">
       <p class="label">09 / Visual language</p>
       <h2 id="outside-h">The night <em>outside.</em></h2>
@@ -391,7 +398,7 @@
     </div>
   </section>
 
-  <section class="chapter chapter--tight" id="details" data-phase="grey" data-label="09 / Visual language" aria-labelledby="details-h">
+  <section class="chapter chapter--tight" id="details" data-icon="drop" data-phase="grey" data-label="09 / Visual language" aria-labelledby="details-h">
     <div class="wrap">
       <p class="label">09 / Visual language</p>
       <h2 id="details-h">The unsettling <em>details.</em></h2>
@@ -405,7 +412,7 @@
   </section>
 
   <!-- 10 / Production journey -->
-  <section class="chapter" id="production" data-phase="black" data-label="10 / Production journey" aria-labelledby="production-h">
+  <section class="chapter" id="production" data-icon="camcorder" data-phase="black" data-label="10 / Production journey" aria-labelledby="production-h">
     <div class="wrap made">
       <div class="reveal">
         <p class="label">10 / Production journey</p>
@@ -429,7 +436,7 @@
 
 
   <!-- 11 / Campaign artwork -->
-  <section class="chapter" id="posters" data-phase="black" data-label="11 / Campaign artwork" aria-labelledby="posters-h">
+  <section class="chapter" id="posters" data-icon="poster" data-phase="black" data-label="11 / Campaign artwork" aria-labelledby="posters-h">
     <div class="wrap">
       <p class="label">11 / Campaign artwork</p>
       <h2 id="posters-h">Four expressions of <em>the same night.</em></h2>
@@ -443,7 +450,7 @@
   </section>
 
   <!-- 13 / Cast & crew -->
-  <section class="chapter credits" id="credits" data-phase="black" data-label="12 / Cast &amp; crew" aria-labelledby="credits-h">
+  <section class="chapter credits" id="credits" data-icon="reel" data-phase="black" data-label="12 / Cast &amp; crew" aria-labelledby="credits-h">
     <div class="wrap">
       <p class="label">12 / Cast &amp; crew</p>
       <h2 id="credits-h">The people behind <em>the madness.</em></h2>
@@ -490,7 +497,7 @@
 
 
   <!-- 13 / Contact -->
-  <section class="chapter" id="contact" data-phase="red" data-label="13 / Contact" aria-labelledby="contact-h">
+  <section class="chapter" id="contact" data-icon="plane" data-phase="red" data-label="13 / Contact" aria-labelledby="contact-h">
     <div class="wrap">
       <p class="label">13 / Contact</p>
       <h2 id="contact-h">Let's take this <em>madness further.</em></h2>

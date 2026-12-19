@@ -3,7 +3,7 @@
    page's colour grade follows the film's own palettes (the deck's
    "Visual language" slides): the warmth of a gathering, the night
    outside, the unsettling details, and the red of the criminal world.
-   In the header, a Valentine's heart fills blood red as the night goes on. */
+   In the header, a small icon changes with each section. */
 
 @font-face { font-family: "Oswald"; src: url("../assets/fonts/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Oswald"; src: url("../assets/fonts/oswald-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -75,14 +75,13 @@ main, .site-footer { position: relative; z-index: 1; }
 .hud__link, .hud__menu { font: 500 .75rem/1 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: none; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); padding: .65rem .9rem; cursor: pointer; transition: border-color .3s; }
 .hud__link:hover, .hud__menu:hover { border-color: var(--accent); }
 
-/* The heart: a Valentine's Eve heart that fills blood red as you scroll,
-   and beats once each time you enter a new section */
-.heart { width: 22px; height: 22px; display: block; flex-shrink: 0; margin-right: calc(-1 * clamp(.3rem, 1vw, .7rem)); }
-.heart svg { width: 100%; height: 100%; overflow: visible; }
-.heart__fill { fill: var(--heart); transform: translateY(calc((1 - var(--p, 0)) * 100%)); transform-box: fill-box; transition: transform .25s linear; }
-.heart__line { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; opacity: .85; }
-.heart.is-beating svg { animation: beat .7s ease-out; }
-@keyframes beat { 0% { transform: scale(1); } 18% { transform: scale(1.28); } 36% { transform: scale(.94); } 54% { transform: scale(1.14); } 100% { transform: scale(1); } }
+/* The section icon: hidden on the cover, then one filled icon that changes
+   with each section (an invitation, a key, a mask, the horns...) */
+.sigil { width: 22px; height: 22px; display: block; flex-shrink: 0; color: var(--accent); margin-right: calc(-1 * clamp(.3rem, 1vw, .7rem)); opacity: 0; transform: scale(.4); transition: opacity .4s, transform .4s; }
+.sigil.is-shown { opacity: 1; transform: none; }
+.sigil svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.sigil.is-changing svg { animation: swap .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes swap { 0% { transform: scale(.3) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (max-width: 1100px) { .hud__label { min-width: 0; } }
 @media (max-width: 640px) {
   .hud { height: 58px; background: linear-gradient(var(--bg) 55%, color-mix(in srgb, var(--bg) 80%, transparent) 80%, transparent); }
@@ -217,7 +216,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .string path { fill: none; stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .string .bulb { position: absolute; left: calc(var(--x) * 100%); top: calc(4px + 160px * var(--x) * (1 - var(--x)) * .35); width: 9px; height: 13px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--bulb); box-shadow: 0 0 10px 3px rgba(255, 190, 90, .55), 0 0 28px 8px rgba(255, 170, 60, .22); animation: flicker 4s infinite; animation-delay: calc(var(--x) * -7s); }
 @keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .85; } 50% { opacity: .55; } 55% { opacity: .95; } }
-.guest-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(.7rem, 1.6vw, 1.4rem); }
+.guest-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.7rem, 1.6vw, 1.4rem); }
 .guest-list li { margin-top: calc(160px * var(--x) * (1 - var(--x)) * .35); perspective: 1200px; }
 .polaroid { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; rotate: var(--tilt, 0deg); transform-origin: 50% 0; transition: rotate .6s cubic-bezier(.3,1.6,.5,1); color: #2a1a12; text-align: left; font: inherit; }
 button.polaroid { cursor: pointer; }
@@ -234,6 +233,9 @@ button.polaroid { cursor: pointer; }
 .polaroid__who { font: italic 400 1.35rem/1.1 var(--serif); color: #2a1a12; }
 .polaroid__played { font: 500 .6rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #8a5a3c; margin-top: .4rem; }
 .polaroid__actor { font: 700 .95rem/1.3 var(--body); color: #b8231b; }
+.polaroid__cap--group { font-size: 1rem; line-height: 1.15; }
+.polaroid__actor--group { font-size: .78rem; }
+.polaroid__back .polaroid__who { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
 .guests-hint { margin-top: 2.2rem; font: 500 .72rem/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: center; }
 @media (max-width: 1000px) { .guest-list { grid-template-columns: repeat(3, 1fr); row-gap: 2.5rem; } .guest-list li { margin-top: 0; } .guests { padding-top: 0; } .string { display: none; } }
 @media (max-width: 640px) {
@@ -350,7 +352,7 @@ html.lightbox-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .polaroid, .polaroid__inner, .invitation, .invitation__inner, .trailer img, .grid img, .outside img, .posters a { transition: none; }
+  .sigil, .polaroid, .polaroid__inner, .invitation, .invitation__inner, .trailer img, .grid img, .outside img, .posters a { transition: none; }
   .js .emerge img { filter: none; transform: none; transition: none; }
   body { transition-duration: .01s; }
 }
