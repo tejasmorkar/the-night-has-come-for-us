@@ -1,4 +1,4 @@
-/* "One Night" version.
+/* The Night Has Come For Us — page behaviour.
    - Header: no icon on the cover; from the first section on, one small
      filled icon that changes with each section (data-icon on the section),
      beside the deck-style label of the section you're in.

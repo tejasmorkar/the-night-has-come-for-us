@@ -1,4 +1,4 @@
-/* Shared behaviour for both site versions:
+/* Shared page behaviour:
    - click-to-play YouTube trailer (loads nothing from YouTube until clicked)
    - image lightbox for galleries and posters
    - gallery filter tabs

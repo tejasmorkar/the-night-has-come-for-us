@@ -1,84 +1,554 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Night Has Come For Us — Website proposal (draft for review)</title>
-<!-- Review page only: it is replaced by the chosen version at launch. -->
+<title>The Night Has Come For Us — An independent Hindi feature film</title>
+<meta name="description" content="One apartment. Too many secrets. Two psychopathic killers pick the one night a couple has invited guests. An independent Hindi dark comedy from Edge of Madnesss, written and directed by Saurabh Sudhir Doke.">
+<!-- Draft for review: remove this robots tag at launch. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0807">
+<meta name="theme-color" content="#0d0907">
+<!-- When the domain is set, make these absolute (https://<domain>/...) so link previews work everywhere. -->
+<meta property="og:type" content="video.movie">
+<meta property="og:title" content="The Night Has Come For Us">
+<meta property="og:description" content="One apartment. Too many secrets. An independent Hindi dark comedy from Edge of Madnesss.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
-<style>
-  @font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-  @font-face { font-family: "Lato"; src: url("assets/fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: #0a0807; color: #ddd3c4; font: 400 1.05rem/1.65 "Lato", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { width: min(1180px, 100% - 2.5rem); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 0 4rem; }
-  header { text-align: center; margin-bottom: clamp(3rem, 7vw, 5rem); }
-  header img { width: 200px; height: auto; margin: 0 auto 2rem; display: block; }
-  header .eyebrow { font: 600 .75rem/1 "Oswald", sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #ef4a3f; margin: 0 auto 1rem; max-width: none; }
-  h1 { font: italic 400 clamp(2.2rem, 5vw, 3.6rem)/1.1 "Instrument Serif", Georgia, serif; color: #f3eadb; margin: 0 0 1rem; }
-  header p { max-width: 58ch; margin: 0 auto; color: #a89f93; }
-  .options { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 2.5rem); }
-  @media (max-width: 820px) { .options { grid-template-columns: 1fr; } }
-  .option { display: flex; flex-direction: column; background: #13100e; border: 1px solid rgba(243,234,219,.12); text-decoration: none; color: inherit; transition: border-color .3s, transform .3s; }
-  .option:hover { border-color: #ef4a3f; transform: translateY(-4px); }
-  .option img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid rgba(243,234,219,.12); }
-  .option div { padding: 1.6rem 1.6rem 1.8rem; display: flex; flex-direction: column; flex: 1; }
-  .tag { font: 600 .72rem/1 "Oswald", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #ef4a3f; margin: 0 0 .7rem; }
-  h2 { font: 600 2rem/1 "Oswald", sans-serif; text-transform: uppercase; color: #f3eadb; margin: 0 0 1rem; }
-  .option p { margin: 0 0 1rem; }
-  .option ul { margin: 0 0 1.5rem; padding-left: 1.1rem; color: #a89f93; font-size: .95rem; }
-  .cta { margin-top: auto; font: 600 .85rem/1 "Oswald", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #f3eadb; }
-  .cta::after { content: " \2192"; color: #ef4a3f; }
-  .note { margin-top: clamp(3rem, 6vw, 4rem); padding: 1.4rem 1.6rem; border: 1px dashed rgba(243,234,219,.25); color: #a89f93; font-size: .95rem; }
-  .note strong { color: #f3eadb; }
-  a:focus-visible { outline: 2px solid #ef4a3f; outline-offset: 4px; }
-</style>
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Movie",
+  "name": "The Night Has Come For Us",
+  "description": "Two psychopathic killers break into a house to rob and murder a couple, only to discover they have chosen the one night the couple has invited guests.",
+  "genre": ["Dark comedy", "Home invasion", "Drama"],
+  "inLanguage": "hi",
+  "image": "assets/img/posters/poster-1-1600.webp",
+  "director": { "@type": "Person", "name": "Saurabh Sudhir Doke", "sameAs": "https://www.imdb.com/name/nm13901826/" },
+  "author": { "@type": "Person", "name": "Saurabh Sudhir Doke" },
+  "productionCompany": { "@type": "Organization", "name": "Edge of Madnesss Entertainment" },
+  "dateCreated": "2026",
+  "duration": "PT93M",
+  "sameAs": "https://www.imdb.com/title/tt45703847/",
+  "musicBy": { "@type": "Person", "name": "K. S. Krishnan" },
+  "actor": [{ "@type": "Person", "name": "Sandesh Suryakant Mantri", "sameAs": "https://www.imdb.com/name/nm16355017/" }, { "@type": "Person", "name": "Aditya Arkaa", "sameAs": "https://www.imdb.com/name/nm17114361/" }, { "@type": "Person", "name": "Ashwannikumar Jadhav", "sameAs": "https://www.imdb.com/name/nm17114360/" }, { "@type": "Person", "name": "Sreechith Nair", "sameAs": "https://www.imdb.com/name/nm17527728/" }, { "@type": "Person", "name": "Rochak Singh Choudhary", "sameAs": "https://www.imdb.com/name/nm18909184/" }, { "@type": "Person", "name": "Gayatri Godbole", "sameAs": "https://www.imdb.com/name/nm17468278/" }, { "@type": "Person", "name": "Shreya Tinkhede", "sameAs": "https://www.imdb.com/name/nm18909182/" }, { "@type": "Person", "name": "Rishi Agarwal", "sameAs": "https://www.imdb.com/name/nm18909185/" }],
+  "trailer": {
+    "@type": "VideoObject",
+    "name": "The Night Has Come For Us | Glimpses Of Madnesss | Official Trailer",
+    "embedUrl": "https://www.youtube.com/embed/CRB0TbTDl3s",
+    "thumbnailUrl": "https://i.ytimg.com/vi/CRB0TbTDl3s/hqdefault.jpg",
+    "uploadDate": "2026-01-01"
+  }
+}
+</script>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <img src="assets/img/logo/title-480.webp" width="480" height="415" alt="The Night Has Come For Us">
-      <p class="eyebrow">Website proposal &middot; Draft for review</p>
-      <h1>Two ways to spend the night.</h1>
-      <p>Both versions use the same content, stills and posters from the production. Open each one, scroll all the way through, and on a phone too. Then pick one, or tell us what to borrow from the other.</p>
-    </header>
+<body data-phase="dark">
+<!-- One small icon per section, shown in the header (see main.js). -->
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="i-invite" viewBox="0 0 24 24"><path d="M2 7.6V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7.6l-10 6.6z"/><path d="M2.7 5.3 12 11.4l9.3-6.1A1 1 0 0 0 21 5H3a1 1 0 0 0-.3.3z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 7a5 5 0 1 0 4.58 7H14v2h2.2v-2h1.6v3h2.4v-3H22v-4h-9.92A5 5 0 0 0 7.5 7zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 6 6 4-6 4z"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 9c0-1.5 1.2-2 2.5-2 2.5 0 4 1.2 7.5 1.2S17 7 19.5 7C20.8 7 22 7.5 22 9c0 4-2.5 7-5.5 7-2.2 0-3.3-1.8-4.5-1.8S9.7 16 7.5 16C4.5 16 2 13 2 9zm3.5 1.6a2 1.3 0 1 0 4 0 2 1.3 0 1 0-4 0zm9 0a2 1.3 0 1 0 4 0 2 1.3 0 1 0-4 0z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a1 1 0 0 1 1 1v17H5V3a1 1 0 0 1 1-1zm9 9.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/><path d="M3 20.5h18V22H3z"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M12 9.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><path d="M5.8 13.8C3.4 10.9 2.8 6.6 4 2.5c1 3.4 3 6 5.8 7.7z"/><path d="M18.2 13.8C20.6 10.9 21.2 6.6 20 2.5c-1 3.4-3 6-5.8 7.7z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 2.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+  <symbol id="i-comedy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16v8c0 5.5-3.6 10-8 10S4 16.5 4 11zm3.2 5a1.5 1 0 1 0 3 0 1.5 1 0 1 0-3 0zm6.6 0a1.5 1 0 1 0 3 0 1.5 1 0 1 0-3 0zM7.5 12.5h9c0 2.6-2 4.5-4.5 4.5s-4.5-1.9-4.5-4.5z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M2 11a6 6 0 0 1 6-6v2a4 4 0 0 0-4 4h5v8H2z"/><path d="M13 11a6 6 0 0 1 6-6v2a4 4 0 0 0-4 4h5v8h-7z"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M12 2c1.8 2.2 2.8 3.8 2.8 5.2A2.8 2.8 0 0 1 12 10a2.8 2.8 0 0 1-2.8-2.8C9.2 5.8 10.2 4.2 12 2z"/><path d="M9 11.5h6V20H9z"/><path d="M6 20.5h12V22H6z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5c3.5 4.6 6.5 8.4 6.5 12a6.5 6.5 0 0 1-13 0c0-3.6 3-7.4 6.5-12z"/></symbol>
+  <symbol id="i-camcorder" viewBox="0 0 24 24"><path d="M3 7h11a2 2 0 0 1 2 2v1.5l4.5-3v9l-4.5-3V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-poster" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v20H5zm2 2v16h10V4zm1 14 3-4 2 2.5 1.5-1.5L16 18zm6-11.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm0 11a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM6.5 9.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm11 0a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM12 10.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 11.2 21.5 3l-3.8 18-6-4.6-3 3v-5.2l8.8-7.7-10.6 6.3z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"></div>
 
-    <div class="options">
-      <a class="option" href="classic/">
-        <img src="assets/img/preview-classic.webp" width="960" height="600" alt="Preview of the Classic version: the three-face banner with the horned title">
-        <div>
-          <p class="tag">Version A</p>
-          <h2>Classic</h2>
-          <p>The director's deck as a clean, fast web page: the same sequence, the same black, cream and blood red, numbered sections, nothing in the way.</p>
-          <ul>
-            <li>Every detail a programmer or buyer needs is one tap away</li>
-            <li>Character cards, the deck's three stills moods, full cast and crew with IMDb links</li>
-            <li>Simple to keep updated as festival and release news comes in</li>
-          </ul>
-          <span class="cta">Open the Classic version</span>
-        </div>
-      </a>
-      <a class="option" href="one-night/">
-        <img src="assets/img/preview-one-night.webp" width="960" height="600" alt="Preview of the One Night version: the faces of the night as polaroids hanging from fairy lights">
-        <div>
-          <p class="tag">Version B</p>
-          <h2>One Night</h2>
-          <p>The same deck, slide by slide, with more atmosphere. As you scroll, the page's colour grade follows the film's own: the warmth of a gathering, the night outside, the unsettling details.</p>
-          <ul>
-            <li>A Valentine's heart in the header fills blood red as the night goes on</li>
-            <li>The invitation turns over, and the faces of the night emerge from the dark</li>
-            <li>The faces of the night hang as polaroids: turn one over to see who plays them</li>
-            <li>Built on Amit's cinematography: the stills set the colours</li>
-          </ul>
-          <span class="cta">Open the One Night version</span>
-        </div>
-      </a>
-    </div>
-
-    <p class="note"><strong>Draft for review.</strong> Festival and release details will be added as they are announced.</p>
+<header class="hud">
+  <a class="hud__title" href="#top">
+    <img src="assets/img/icon-180.png" alt="" width="34" height="34">
+    <span>The Night Has Come For Us</span>
+  </a>
+  <div class="hud__right">
+    <!-- An icon for the section you're in: hidden on the cover, then it changes section by section. -->
+    <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24"><use href=""/></svg></span>
+    <span class="hud__label" aria-hidden="true"></span>
+    <a class="hud__link" href="#contact">Contact</a>
+    <button class="hud__menu" type="button" aria-expanded="false" aria-controls="index">Index</button>
   </div>
+</header>
+
+<nav class="index" id="index" aria-label="All sections" hidden>
+  <button class="hud__menu index__close" type="button">Close</button>
+  <ol>
+    <li><a href="#profile"><span class="index__num">01 / Film profile</span><span class="index__name">A reunion nobody will forget.</span></a></li>
+    <li><a href="#logline"><span class="index__num">02 / Logline</span><span class="index__name">One apartment. Too many secrets.</span></a></li>
+    <li><a href="#trailer"><span class="index__num">03 / Trailer</span><span class="index__name">Glimpses of Madnesss</span></a></li>
+    <li><a href="#synopsis"><span class="index__num">04 / Synopsis</span><span class="index__name">An invitation to disaster.</span></a></li>
+    <li><a href="#treatment"><span class="index__num">05 / Treatment</span><span class="index__name">The setup &amp; collision</span></a></li>
+    <li><a href="#characters"><span class="index__num">06 / Characters</span><span class="index__name">The criminal world &middot; Faces of the night</span></a></li>
+    <li><a href="#tone"><span class="index__num">07 / Tone &amp; themes</span><span class="index__name">Laughing in the wrong room.</span></a></li>
+    <li><a href="#statement"><span class="index__num">08 / Director's statement</span><span class="index__name">Normality is the joke.</span></a></li>
+    <li><a href="#visual"><span class="index__num">09 / Visual language</span><span class="index__name">Gathering &middot; Outside &middot; Details</span></a></li>
+    <li><a href="#production"><span class="index__num">10 / Production journey</span><span class="index__name">Made independently.</span></a></li>
+    <li><a href="#posters"><span class="index__num">11 / Campaign artwork</span><span class="index__name">Four expressions of the same night.</span></a></li>
+    <li><a href="#credits"><span class="index__num">12 / Cast &amp; crew</span><span class="index__name">The people behind the madness.</span></a></li>
+    <li><a href="#contact"><span class="index__num">13 / Contact</span><span class="index__name">Let's take this madness further.</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- Cover -->
+  <section class="chapter hero" id="top" data-phase="dark" aria-labelledby="film-title">
+    <div class="hero__bg"><img src="assets/img/stills/still-07-1280.webp" srcset="assets/img/stills/still-07-640.webp 640w, assets/img/stills/still-07-1280.webp 1280w, assets/img/stills/still-07-1920.webp 1920w" sizes="100vw" width="1920" height="960" alt="" fetchpriority="high" decoding="async"></div>
+    <div>
+      <p class="hero__pre">Edge of Madnesss presents</p>
+      <h1 id="film-title">
+        <img src="assets/img/logo/title-960.webp" srcset="assets/img/logo/title-480.webp 480w, assets/img/logo/title-960.webp 960w, assets/img/logo/title-1600.webp 1600w" sizes="(max-width: 700px) 78vw, 520px" width="960" height="829" alt="The Night Has Come For Us">
+      </h1>
+      <p class="hero__line">Written &amp; directed by Saurabh Sudhir Doke</p>
+      <p class="hero__credit">An independent Hindi feature</p>
+      <div class="hero__actions">
+        <a class="btn" href="#trailer" data-play-trailer>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          Play the trailer
+        </a>
+        <a class="btn btn--ghost" href="#profile">Step inside</a>
+        <a class="btn btn--ghost" href="https://www.imdb.com/title/tt45703847/" target="_blank" rel="noopener">IMDb</a>
+      </div>
+    </div>
+    <a class="hero__cue" href="#profile">Scroll</a>
+  </section>
+
+  <!-- 01 / Film profile -->
+  <section class="chapter" id="profile" data-icon="invite" data-phase="warm" data-label="01 / Film profile" aria-labelledby="profile-h">
+    <div class="wrap profile">
+      <div class="reveal">
+        <p class="label">01 / Film profile</p>
+        <h2 id="profile-h">A reunion nobody <em>will forget.</em></h2>
+        <ul class="profile__list">
+          <li>Independent Hindi feature</li>
+          <li>Dark comedy / Home invasion / Drama</li>
+          <li>Completed film</li>
+          <li>One night. An apartment.<br>A Valentine's Eve reunion.</li>
+        </ul>
+        <ul class="facts">
+          <li><span>Language</span>Hindi</li>
+          <li><span>Runtime</span>93 min</li>
+          <li><span>Year</span>2026</li>
+        </ul>
+      </div>
+      <div class="profile__art reveal">
+        <a class="profile__poster" href="assets/img/posters/poster-1-1600.webp" data-lightbox="key-art" data-caption="Key art"><img src="assets/img/posters/poster-1-960.webp" srcset="assets/img/posters/poster-1-480.webp 480w, assets/img/posters/poster-1-960.webp 960w, assets/img/posters/poster-1-1600.webp 1400w" sizes="(max-width: 880px) 80vw, 420px" width="1400" height="2100" alt="Poster: Raghav with devil horns, laughing, above Raman and Akku in a blaze of red" loading="lazy" decoding="async"></a>
+        <button class="invitation" type="button" aria-pressed="false" aria-label="A Valentine's Eve reunion invitation. Turn it over.">
+          <span class="invitation__inner">
+            <span class="invitation__face invitation__front">
+              <svg class="invitation__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2C14.4 5.8 15.7 4.5 18 4.5c3.8 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              <span class="invitation__pre">You're invited</span>
+              <span class="invitation__title">A Valentine's Eve reunion</span>
+              <span class="invitation__sub">One night. An apartment.</span>
+              <span class="invitation__turn">Turn over &#8635;</span>
+            </span>
+            <span class="invitation__face invitation__back" aria-hidden="true">
+              <span class="invitation__back-title">An invitation to disaster.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Logline -->
+  <section class="chapter" id="logline" data-icon="key" data-phase="warm" data-label="02 / Logline" aria-labelledby="logline-h">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="label">02 / Logline</p>
+        <h2 id="logline-h">One apartment. <em>Too many secrets.</em></h2>
+        <p class="lead">Two psychopathic killers break into a house to rob and murder a couple, only to discover they have chosen the one night the couple has invited guests.</p>
+      </div>
+      <div class="stack reveal">
+        <div class="still"><img src="assets/img/deck/logline-room-1280.webp" srcset="assets/img/deck/logline-room-640.webp 640w, assets/img/deck/logline-room-1280.webp 1160w" sizes="(max-width: 880px) 100vw, 580px" width="1160" height="580" alt="A man clutches his head in the middle of the red-sofa living room, fairy lights and hearts on the wall" loading="lazy" decoding="async"></div>
+        <div class="still"><img src="assets/img/deck/logline-mask-1280.webp" srcset="assets/img/deck/logline-mask-640.webp 640w, assets/img/deck/logline-mask-1280.webp 1161w" sizes="(max-width: 880px) 100vw, 580px" width="1161" height="580" alt="A masked man watches from behind a garlanded frame" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Trailer -->
+  <section class="chapter" id="trailer" data-icon="play" data-phase="warm" data-label="03 / Trailer" aria-labelledby="trailer-h">
+    <div class="wrap">
+      <p class="label">03 / Trailer</p>
+      <h2 id="trailer-h">Glimpses of <em>Madnesss.</em></h2>
+      <div class="trailer reveal" data-yt="CRB0TbTDl3s" data-title="The Night Has Come For Us | Glimpses Of Madnesss | Official Trailer">
+        <button type="button" aria-label="Play the official trailer">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg></span>
+          <span class="play-label">Play trailer</span>
+        </button>
+        <img src="assets/img/stills/still-12-1280.webp" srcset="assets/img/stills/still-12-640.webp 640w, assets/img/stills/still-12-1280.webp 1280w, assets/img/stills/still-12-1920.webp 1920w" sizes="(max-width: 1260px) 100vw, 1220px" width="1920" height="960" alt="" loading="lazy" decoding="async">
+      </div>
+      <p class="trailer-meta"><span>Official trailer &middot; Edge of Madnesss Entertainment</span><a href="https://youtu.be/CRB0TbTDl3s" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
+    </div>
+  </section>
+
+  <!-- 04 / Synopsis -->
+  <section class="chapter" id="synopsis" data-icon="mask" data-phase="warm" data-label="04 / Synopsis" aria-labelledby="synopsis-h">
+    <div class="wrap">
+      <p class="label">04 / Synopsis</p>
+      <h2 id="synopsis-h">An invitation <em>to disaster.</em></h2>
+      <div class="synopsis reveal">
+        <div class="synopsis__cols">
+        <p>What begins as an ordinary evening inside a beautifully decorated apartment soon reveals a disturbing reality. <b class="name">Raghav</b>, an unpredictable and ruthless criminal, is occupying the apartment under a false identity, while bodies are already piling up behind closed doors.</p>
+        <p>His carefully maintained deception becomes increasingly difficult as visitors begin arriving, expecting to meet their friends for a Valentine's Eve gathering. Mistaking Raghav for the homeowner's brother, they settle in, unaware of the horrifying situation surrounding them.</p>
+        <p>As the night progresses, Raghav navigates a series of bizarre encounters, uncomfortable conversations and increasingly dangerous situations, all while trying to conceal his dark reality. Meanwhile, his nervous criminal partner <b class="name">Raman</b> struggles with his own fears and ambitions, while their manipulative associate <b class="name">Akku</b> pulls the strings from a distance.</p>
+        <p>With unexpected arrivals, twisted relationships, criminal rivalries and a growing trail of violence, the night spirals into an unpredictable chain of absurd events.</p>
+        <p>In this world, nobody is quite what they seem, nobody is safe, and even death comes with a sense of dark irony.</p>
+        </div>
+        <p class="synopsis__last">The night has come for us. And nobody is getting out untouched.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Treatment -->
+  <section class="chapter" id="treatment" data-icon="door" data-phase="black" data-label="05 / Treatment" aria-labelledby="treatment-h">
+    <div class="wrap">
+      <p class="label">05 / Treatment</p>
+      <h2 id="treatment-h">The setup <em>&amp; collision.</em></h2>
+      <div class="beats">
+        <article class="beat reveal">
+          <div class="still"><img src="assets/img/deck/setup-1280.webp" srcset="assets/img/deck/setup-640.webp 640w, assets/img/deck/setup-1280.webp 939w" sizes="(max-width: 880px) 100vw, 390px" width="939" height="469" alt="A man sits alone on a red sofa in the apartment, checking his phone" loading="lazy" decoding="async"></div>
+          <h3>The setup</h3>
+          <p>Raghav hides the aftermath of a crime.</p>
+        </article>
+        <article class="beat reveal">
+          <div class="still"><img src="assets/img/characters/harsh-heenu-1280.webp" srcset="assets/img/characters/harsh-heenu-640.webp 640w, assets/img/characters/harsh-heenu-1280.webp 1280w, assets/img/characters/harsh-heenu-1920.webp 1920w" sizes="(max-width: 880px) 100vw, 390px" width="1920" height="960" alt="Harsh and Heenu arrive down the corridor, arm in arm" loading="lazy" decoding="async"></div>
+          <h3>The reunion</h3>
+          <p>Guests arrive, unaware of the danger.</p>
+        </article>
+        <article class="beat reveal">
+          <div class="still"><img src="assets/img/deck/other-world-1280.webp" srcset="assets/img/deck/other-world-640.webp 640w, assets/img/deck/other-world-1280.webp 939w" sizes="(max-width: 880px) 100vw, 390px" width="939" height="469" alt="Raman and Akku on the phone, one lit cold blue, the other red" loading="lazy" decoding="async"></div>
+          <h3>The other world</h3>
+          <p>Akku manipulates Raman into confronting his partner.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / Characters: The criminal world -->
+  <section class="chapter" id="characters" data-icon="horns" data-phase="red" data-label="06 / Characters" aria-labelledby="characters-h">
+    <div class="wrap">
+      <p class="label">06 / Characters</p>
+      <h2 id="characters-h">The criminal <em>world.</em></h2>
+      <div class="villains">
+        <article class="villain">
+          <div class="still emerge"><img src="assets/img/characters/raghav-1280.webp" srcset="assets/img/characters/raghav-640.webp 640w, assets/img/characters/raghav-1280.webp 1280w, assets/img/characters/raghav-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raghav, face smeared with blood, laughing" style="object-position: 100% center" loading="lazy" decoding="async"></div>
+          <div>
+            <h3 class="villain__name">Raghav</h3>
+            <p class="villain__tag">the yamraj</p>
+            <p>An unpredictable and ruthless criminal, occupying the apartment under a false identity.</p>
+            <p class="villain__actor">Played by <a href="https://www.imdb.com/name/nm16355017/" target="_blank" rel="noopener">Sandesh Suryakant Mantri</a></p>
+          </div>
+        </article>
+        <article class="villain">
+          <div class="still emerge"><img src="assets/img/characters/raman-1280.webp" srcset="assets/img/characters/raman-640.webp 640w, assets/img/characters/raman-1280.webp 1280w, assets/img/characters/raman-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Raman, a cigarette between his lips" style="object-position: 50% center" loading="lazy" decoding="async"></div>
+          <div>
+            <h3 class="villain__name">Raman</h3>
+            <p class="villain__tag">the gandu</p>
+            <p>Raghav's nervous criminal partner, struggling with his own fears and ambitions.</p>
+            <p class="villain__actor">Played by <a href="https://www.imdb.com/name/nm17114361/" target="_blank" rel="noopener">Aditya Arkaa</a></p>
+          </div>
+        </article>
+        <article class="villain">
+          <div class="still emerge"><img src="assets/img/characters/akku-1280.webp" srcset="assets/img/characters/akku-640.webp 640w, assets/img/characters/akku-1280.webp 1280w, assets/img/characters/akku-1920.webp 1920w" sizes="(max-width: 800px) 100vw, 700px" width="1920" height="960" alt="Akku, bathed in red light, eating alone" style="object-position: 75% center" loading="lazy" decoding="async"></div>
+          <div>
+            <h3 class="villain__name">Akku</h3>
+            <p class="villain__tag">the mastermind</p>
+            <p>Their manipulative associate, pulling the strings from a distance.</p>
+            <p class="villain__actor">Played by <a href="https://www.imdb.com/name/nm17114360/" target="_blank" rel="noopener">Ashwannikumar Jadhav</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / Characters: Faces of the night -->
+  <section class="chapter" id="faces" data-icon="camera" data-phase="warm" data-label="06 / Characters" aria-labelledby="faces-h">
+    <div class="wrap">
+      <p class="label">06 / Characters</p>
+      <h2 id="faces-h">Faces of <em>the night.</em></h2>
+      <div class="guests">
+        <div class="string" aria-hidden="true">
+          <svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 4 Q50 60 100 4"/></svg>
+          <span class="bulb" style="--x:.03"></span><span class="bulb" style="--x:.12"></span><span class="bulb" style="--x:.21"></span><span class="bulb" style="--x:.3"></span><span class="bulb" style="--x:.39"></span><span class="bulb" style="--x:.48"></span><span class="bulb" style="--x:.57"></span><span class="bulb" style="--x:.66"></span><span class="bulb" style="--x:.75"></span><span class="bulb" style="--x:.84"></span><span class="bulb" style="--x:.93"></span>
+        </div>
+        <ul class="guest-list">
+          <li style="--x:.1">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-4deg">
+              <span class="polaroid__inner">
+                <span class="polaroid__face polaroid__front"><img src="assets/img/stills/still-10-1280.webp" srcset="assets/img/stills/still-10-640.webp 640w, assets/img/stills/still-10-1280.webp 1280w, assets/img/stills/still-10-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Harsh and Heenu curled up together on a red sofa" style="object-position: 90% center" loading="lazy" decoding="async"><span class="polaroid__cap">Harsh &amp; Heenu</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Harsh &amp; Heenu</span><span class="polaroid__played">Played by</span><span class="polaroid__actor">Rishi Agarwal<br>&amp; Shreya Tinkhede</span></span>
+              </span>
+            </button>
+          </li>
+          <li style="--x:.3">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:3deg">
+              <span class="polaroid__inner">
+                <span class="polaroid__face polaroid__front"><img src="assets/img/characters/sana-1280.webp" srcset="assets/img/characters/sana-640.webp 640w, assets/img/characters/sana-1280.webp 1280w, assets/img/characters/sana-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Sana, on the phone in a dark doorway, hand over her mouth" style="object-position: 0% center" loading="lazy" decoding="async"><span class="polaroid__cap">Sana</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Sana</span><span class="polaroid__played">Played by</span><span class="polaroid__actor">Gayatri Godbole</span></span>
+              </span>
+            </button>
+          </li>
+          <li style="--x:.5">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-2deg">
+              <span class="polaroid__inner">
+                <span class="polaroid__face polaroid__front"><img src="assets/img/deck/kabir-2-1280.webp" srcset="assets/img/deck/kabir-2-640.webp 640w, assets/img/deck/kabir-2-1280.webp 939w" sizes="(max-width: 880px) 62vw, 200px" width="939" height="469" alt="Kabir, laughing, hand on his heart" style="object-position: 38% center" loading="lazy" decoding="async"><span class="polaroid__cap">Kabir</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Kabir</span><span class="polaroid__played">Played by</span><span class="polaroid__actor">Sreechith Nair</span></span>
+              </span>
+            </button>
+          </li>
+          <li style="--x:.7">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:4deg">
+              <span class="polaroid__inner">
+                <span class="polaroid__face polaroid__front"><img src="assets/img/characters/viraj-1280.webp" srcset="assets/img/characters/viraj-640.webp 640w, assets/img/characters/viraj-1280.webp 1280w, assets/img/characters/viraj-1920.webp 1920w" sizes="(max-width: 880px) 62vw, 200px" width="1920" height="960" alt="Viraj, hands folded, smiling" style="object-position: 60% center" loading="lazy" decoding="async"><span class="polaroid__cap">Viraj</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Viraj</span><span class="polaroid__played">Played by</span><span class="polaroid__actor">Rochak Singh Choudhary</span></span>
+              </span>
+            </button>
+          </li>
+          <li style="--x:.9">
+            <button class="polaroid" type="button" aria-pressed="false" style="--tilt:-3deg">
+              <span class="polaroid__inner">
+                <span class="polaroid__face polaroid__front"><img src="assets/img/deck/arrivals-1280.webp" srcset="assets/img/deck/arrivals-640.webp 640w, assets/img/deck/arrivals-1280.webp 939w" sizes="(max-width: 880px) 62vw, 230px" width="939" height="469" alt="Abhishek, Prajakta, Ashwin and Naina arrive along the apartment corridor" style="object-position: 40% center" loading="lazy" decoding="async"><span class="polaroid__cap polaroid__cap--group">Abhishek, Prajakta, Ashwin &amp; Naina</span><span class="polaroid__flip">Flip &#8635;</span></span>
+                <span class="polaroid__face polaroid__back" aria-hidden="true"><span class="polaroid__who">Abhishek, Prajakta,<br>Ashwin &amp; Naina</span><span class="polaroid__played">Played by</span><span class="polaroid__actor polaroid__actor--group">Aman Mujawar, Prarthanaa Munde, Anurag Awasthi &amp; Dhanashree Jamkar</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        <p class="guests-hint">Tap a photo to see who plays them</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / Tone & themes -->
+  <section class="chapter" id="tone" data-icon="comedy" data-phase="red" data-label="07 / Tone &amp; themes" aria-labelledby="tone-h">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="label">07 / Tone &amp; themes</p>
+        <h2 id="tone-h">Laughing in the <em>wrong room.</em></h2>
+        <div class="themes">
+          <div><h3>Dark comedy</h3><p>Awkward social rituals meet extraordinary danger.</p></div>
+          <div><h3>Crime drama</h3><p>Fear, greed and shifting loyalties.</p></div>
+          <div><h3>Social satire</h3><p>The gap between appearance and reality.</p></div>
+        </div>
+      </div>
+      <div class="still reveal"><img src="assets/img/stills/still-05-1280.webp" srcset="assets/img/stills/still-05-640.webp 640w, assets/img/stills/still-05-1280.webp 1280w, assets/img/stills/still-05-1920.webp 1920w" sizes="(max-width: 880px) 100vw, 600px" width="1920" height="960" alt="A figure lit in deep red, hands over the face" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <!-- 08 / Director's statement -->
+  <section class="chapter" id="statement" data-icon="quote" data-phase="black" data-label="08 / Director's statement" aria-labelledby="statement-h">
+    <div class="wrap statement">
+      <p class="label">08 / Director's statement</p>
+      <h2 id="statement-h">Normality is <em>the joke.</em></h2>
+      <div class="reveal">
+        <p>I wrote <cite>The Night Has Come For Us</cite> during the COVID lockdown. Being confined to my home, I began observing the increasingly irrational and absurd behaviour of people around me. It led me to a rather amusing thought: what if the world came out of the pandemic a little dumber than before?</p>
+        <p>I chose the home-invasion genre to explore this idea, bringing together contrasting personalities and making fun of their egos, insecurities and stupidity. I also wanted to subtly satirise the clichés and glorified characters of contemporary commercial cinema.</p>
+        <p>By bringing together two incompatible worlds, an ordinary social gathering and the unpredictable world of crime, I wanted to blur the line between humour and violence. For me, <mark>the humour emerges from people trying to behave normally when nothing around them is normal.</mark></p>
+        <p>Ultimately, I wanted to make a film that takes its filmmaking seriously but refuses to take its characters too seriously.</p>
+        <p class="signature">Saurabh Sudhir Doke<span>Writer &amp; director</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 / Visual language -->
+  <section class="chapter" id="visual" data-icon="candle" data-phase="warm" data-label="09 / Visual language" aria-labelledby="visual-h">
+    <div class="wrap">
+      <p class="label">09 / Visual language</p>
+      <h2 id="visual-h">The warmth of <em>a gathering.</em></h2>
+      <div class="grid grid--3">
+        <a class="reveal" href="assets/img/stills/still-06-1920.webp" data-lightbox="gathering"><img src="assets/img/stills/still-06-1280.webp" srcset="assets/img/stills/still-06-640.webp 640w, assets/img/stills/still-06-1280.webp 1280w, assets/img/stills/still-06-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="A candle and a ceramic elephant on a shelf" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-07-1920.webp" data-lightbox="gathering"><img src="assets/img/stills/still-07-1280.webp" srcset="assets/img/stills/still-07-640.webp 640w, assets/img/stills/still-07-1280.webp 1280w, assets/img/stills/still-07-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="Polaroid photos strung on fairy lights" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-08-1920.webp" data-lightbox="gathering"><img src="assets/img/stills/still-08-1280.webp" srcset="assets/img/stills/still-08-640.webp 640w, assets/img/stills/still-08-1280.webp 1280w, assets/img/stills/still-08-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="A paper lantern glowing" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-11-1920.webp" data-lightbox="gathering"><img src="assets/img/stills/still-11-1280.webp" srcset="assets/img/stills/still-11-640.webp 640w, assets/img/stills/still-11-1280.webp 1280w, assets/img/stills/still-11-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="Two glasses raised in a toast beside a bottle of champagne" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-16-1920.webp" data-lightbox="gathering"><img src="assets/img/stills/still-16-1280.webp" srcset="assets/img/stills/still-16-640.webp 640w, assets/img/stills/still-16-1280.webp 1280w, assets/img/stills/still-16-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="Fairy-light bulbs reflected in a dark, polished surface" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/deck/gathering-bottle-1280.webp" data-lightbox="gathering"><img src="assets/img/deck/gathering-bottle-1280.webp" srcset="assets/img/deck/gathering-bottle-640.webp 640w, assets/img/deck/gathering-bottle-1280.webp 800w" sizes="(max-width: 700px) 50vw, 400px" width="800" height="400" alt="Raghav drinks straight from a bottle in the living room" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/characters/kabir-1920.webp" data-lightbox="gathering"><img src="assets/img/characters/kabir-1280.webp" srcset="assets/img/characters/kabir-640.webp 640w, assets/img/characters/kabir-1280.webp 1280w, assets/img/characters/kabir-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="Kabir, head thrown back, laughing" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/deck/gathering-room-1280.webp" data-lightbox="gathering"><img src="assets/img/deck/gathering-room-1280.webp" srcset="assets/img/deck/gathering-room-640.webp 640w, assets/img/deck/gathering-room-1280.webp 800w" sizes="(max-width: 700px) 50vw, 400px" width="800" height="400" alt="The living room from above: red sofas, hearts and fairy lights" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/characters/heenu-1920.webp" data-lightbox="gathering"><img src="assets/img/characters/heenu-1280.webp" srcset="assets/img/characters/heenu-640.webp 640w, assets/img/characters/heenu-1280.webp 1280w, assets/img/characters/heenu-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 400px" width="1920" height="960" alt="Heenu takes a sip from her glass" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--tight" id="outside" data-icon="moon" data-phase="blue" data-label="09 / Visual language" aria-labelledby="outside-h">
+    <div class="wrap">
+      <p class="label">09 / Visual language</p>
+      <h2 id="outside-h">The night <em>outside.</em></h2>
+      <div class="outside">
+        <a class="reveal a" href="assets/img/stills/still-17-1920.webp" data-lightbox="outside"><img src="assets/img/stills/still-17-1280.webp" srcset="assets/img/stills/still-17-640.webp 640w, assets/img/stills/still-17-1280.webp 1280w, assets/img/stills/still-17-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A lone figure walks down a dark road under a blue streetlight" loading="lazy" decoding="async"></a>
+        <a class="reveal b" href="assets/img/stills/still-18-1920.webp" data-lightbox="outside"><img src="assets/img/stills/still-18-1280.webp" srcset="assets/img/stills/still-18-640.webp 640w, assets/img/stills/still-18-1280.webp 1280w, assets/img/stills/still-18-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A man at a lit-up food cart late at night" style="object-position: 62% center" loading="lazy" decoding="async"></a>
+        <a class="reveal c" href="assets/img/stills/still-19-1920.webp" data-lightbox="outside"><img src="assets/img/stills/still-19-1280.webp" srcset="assets/img/stills/still-19-640.webp 640w, assets/img/stills/still-19-1280.webp 1280w, assets/img/stills/still-19-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Two men smoke on an empty street as a third walks towards them" loading="lazy" decoding="async"></a>
+        <a class="reveal d" href="assets/img/stills/still-23-1920.webp" data-lightbox="outside"><img src="assets/img/stills/still-23-1280.webp" srcset="assets/img/stills/still-23-640.webp 640w, assets/img/stills/still-23-1280.webp 1280w, assets/img/stills/still-23-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="Three people squeezed into the back seat of a car at night" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--tight" id="details" data-icon="drop" data-phase="grey" data-label="09 / Visual language" aria-labelledby="details-h">
+    <div class="wrap">
+      <p class="label">09 / Visual language</p>
+      <h2 id="details-h">The unsettling <em>details.</em></h2>
+      <div class="grid grid--2">
+        <a class="reveal" href="assets/img/stills/still-01-1920.webp" data-lightbox="details"><img src="assets/img/stills/still-01-1280.webp" srcset="assets/img/stills/still-01-640.webp 640w, assets/img/stills/still-01-1280.webp 1280w, assets/img/stills/still-01-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A man tips a packet of snacks into his mouth in the kitchen" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-02-1920.webp" data-lightbox="details"><img src="assets/img/stills/still-02-1280.webp" srcset="assets/img/stills/still-02-640.webp 640w, assets/img/stills/still-02-1280.webp 1280w, assets/img/stills/still-02-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A woman slumped against a wall with a cloth over her head" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-03-1920.webp" data-lightbox="details"><img src="assets/img/stills/still-03-1280.webp" srcset="assets/img/stills/still-03-640.webp 640w, assets/img/stills/still-03-1280.webp 1280w, assets/img/stills/still-03-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="960" alt="A man cradles a blood-stained bundle under festive lights" loading="lazy" decoding="async"></a>
+        <a class="reveal" href="assets/img/stills/still-14-1920.webp" data-lightbox="details"><img src="assets/img/stills/still-14-1280.webp" srcset="assets/img/stills/still-14-640.webp 640w, assets/img/stills/still-14-1280.webp 1280w, assets/img/stills/still-14-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 600px" width="1920" height="1226" alt="Bare feet on a rug and a drop of blood on the floor, in black and white" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 / Production journey -->
+  <section class="chapter" id="production" data-icon="camcorder" data-phase="black" data-label="10 / Production journey" aria-labelledby="production-h">
+    <div class="wrap made">
+      <div class="reveal">
+        <p class="label">10 / Production journey</p>
+        <h2 id="production-h">Made <em>independently.</em></h2>
+        <dl class="made__list">
+          <div><dt>Crowdfunding</dt><dd>A collective independent filmmaking effort.</dd></div>
+          <div><dt>Day jobs</dt><dd>A team pursuing cinema alongside everyday work.</dd></div>
+          <div><dt>Seven nights</dt><dd>Shot in seven nights only.</dd></div>
+        </dl>
+      </div>
+      <div class="bts reveal">
+        <img class="wide" src="assets/img/bts/bts-1.webp" width="665" height="500" loading="lazy" alt="The cast and crew line up on set inside a corrugated-metal shed">
+        <img class="wide" src="assets/img/bts/bts-4.webp" width="665" height="499" loading="lazy" alt="The crew sets up a night shot around a car">
+        <img src="assets/img/bts/bts-2.webp" width="344" height="457" loading="lazy" alt="Two actors pose between takes">
+        <img src="assets/img/bts/bts-3.webp" width="343" height="457" loading="lazy" alt="A 'body' lies on the ground between takes">
+        <img src="assets/img/bts/bts-5.webp" width="346" height="460" loading="lazy" alt="Lighting a scene inside the shed">
+        <img src="assets/img/bts/bts-6.webp" width="260" height="462" loading="lazy" alt="The crew films a scene in the apartment">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 11 / Campaign artwork -->
+  <section class="chapter" id="posters" data-icon="poster" data-phase="black" data-label="11 / Campaign artwork" aria-labelledby="posters-h">
+    <div class="wrap">
+      <p class="label">11 / Campaign artwork</p>
+      <h2 id="posters-h">Four expressions of <em>the same night.</em></h2>
+      <div class="posters reveal">
+        <a href="assets/img/posters/poster-1-1600.webp" data-lightbox="posters" data-caption="Key art"><img src="assets/img/posters/poster-1-960.webp" srcset="assets/img/posters/poster-1-480.webp 480w, assets/img/posters/poster-1-960.webp 960w, assets/img/posters/poster-1-1600.webp 1400w" sizes="(max-width: 760px) 50vw, 290px" width="1400" height="2100" alt="Poster: Raghav with devil horns, laughing, above Raman and Akku in a blaze of red" loading="lazy" decoding="async"></a>
+        <a href="assets/img/posters/poster-2-1600.webp" data-lightbox="posters" data-caption="Black and white poster"><img src="assets/img/posters/poster-2-960.webp" srcset="assets/img/posters/poster-2-480.webp 480w, assets/img/posters/poster-2-960.webp 960w, assets/img/posters/poster-2-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 290px" width="1600" height="2370" alt="Black and white poster: a boy lifts a huge rock above his head, with a line of Hindi text" loading="lazy" decoding="async"></a>
+        <a href="assets/img/posters/poster-3-1600.webp" data-lightbox="posters" data-caption="Starry night poster"><img src="assets/img/posters/poster-3-960.webp" srcset="assets/img/posters/poster-3-480.webp 480w, assets/img/posters/poster-3-960.webp 960w, assets/img/posters/poster-3-1600.webp 1024w" sizes="(max-width: 760px) 50vw, 290px" width="1024" height="1536" alt="Painted poster: a headless figure walks beneath a swirling, starry night sky" loading="lazy" decoding="async"></a>
+        <a href="assets/img/posters/poster-4-1600.webp" data-lightbox="posters" data-caption="In the night, no control"><img src="assets/img/posters/poster-4-960.webp" srcset="assets/img/posters/poster-4-480.webp 480w, assets/img/posters/poster-4-960.webp 960w, assets/img/posters/poster-4-1600.webp 1080w" sizes="(max-width: 760px) 50vw, 290px" width="1080" height="1920" alt="Poster: a couple embracing in silhouette, outlined in purple and orange fire. Tagline: In the night, no control" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 / Cast & crew -->
+  <section class="chapter credits" id="credits" data-icon="reel" data-phase="black" data-label="12 / Cast &amp; crew" aria-labelledby="credits-h">
+    <div class="wrap">
+      <p class="label">12 / Cast &amp; crew</p>
+      <h2 id="credits-h">The people behind <em>the madness.</em></h2>
+      <dl class="roll">
+        <div><dt>Writer, director, editor &amp; colourist</dt><dd><a href="https://www.imdb.com/name/nm13901826/" target="_blank" rel="noopener">Saurabh Sudhir Doke</a></dd></div>
+        <div><dt>Cinematography</dt><dd><a href="https://www.imdb.com/name/nm11411916/" target="_blank" rel="noopener">Amit Thete</a></dd></div>
+        <div><dt>Music</dt><dd><a href="https://www.imdb.com/name/nm4599511/" target="_blank" rel="noopener">K. S. Krishnan</a></dd></div>
+        <div><dt>Sound design</dt><dd><a href="https://www.imdb.com/name/nm7239110/" target="_blank" rel="noopener">Pradyumna Chaware</a></dd></div>
+        <div><dt>Re-recording mixer</dt><dd><a href="https://www.imdb.com/name/nm17295971/" target="_blank" rel="noopener">Mandar Jadhav</a></dd></div>
+        <div><dt>Dialogue editor</dt><dd><a href="https://www.imdb.com/name/nm18909190/" target="_blank" rel="noopener">Krutarth Shete</a></dd></div>
+        <div><dt>Foley artist</dt><dd><a href="https://www.imdb.com/name/nm11309861/" target="_blank" rel="noopener">Aaquib Shaikh</a></dd></div>
+        <div><dt>Foley recordist</dt><dd><a href="https://www.imdb.com/name/nm10181013/" target="_blank" rel="noopener">Dattaprasad Desai</a></dd></div>
+        <div><dt>Sound recordist</dt><dd><a href="https://www.imdb.com/name/nm17846876/" target="_blank" rel="noopener">Shubham Dhone</a></dd></div>
+        <div><dt>Boom operator</dt><dd><a href="https://www.imdb.com/name/nm18848594/" target="_blank" rel="noopener">Rahul Dhanwate</a></dd></div>
+        <div><dt>Assistant directors</dt><dd><a href="https://www.imdb.com/name/nm17511696/" target="_blank" rel="noopener">Aman Dastagir Mujawar</a><br><a href="https://www.imdb.com/name/nm17509490/" target="_blank" rel="noopener">Farzad Sarosh Limathwala</a></dd></div>
+        <div><dt>Producers</dt><dd>Rohit Menon<br><a href="https://www.imdb.com/name/nm17114360/" target="_blank" rel="noopener">Ashwannikumar Jadhav</a><br><a href="https://www.imdb.com/name/nm16355017/" target="_blank" rel="noopener">Sandesh Suryakant Mantri</a><br><a href="https://www.imdb.com/name/nm17114361/" target="_blank" rel="noopener">Aditya Arkaa</a><br><a href="https://www.imdb.com/name/nm17527728/" target="_blank" rel="noopener">Sreechith Nair</a><br><a href="https://www.imdb.com/name/nm17509501/" target="_blank" rel="noopener">Anurag Awasthi</a><br><a href="https://www.imdb.com/name/nm13901826/" target="_blank" rel="noopener">Saurabh Sudhir Doke</a></dd></div>
+      </dl>
+      <p class="roll-head">Cast</p>
+      <dl class="roll">
+        <div><dt>Raghav</dt><dd><a href="https://www.imdb.com/name/nm16355017/" target="_blank" rel="noopener">Sandesh Suryakant Mantri</a></dd></div>
+        <div><dt>Raman</dt><dd><a href="https://www.imdb.com/name/nm17114361/" target="_blank" rel="noopener">Aditya Arkaa</a></dd></div>
+        <div><dt>Akku</dt><dd><a href="https://www.imdb.com/name/nm17114360/" target="_blank" rel="noopener">Ashwannikumar Jadhav</a></dd></div>
+        <div><dt>Kabir</dt><dd><a href="https://www.imdb.com/name/nm17527728/" target="_blank" rel="noopener">Sreechith Nair</a></dd></div>
+        <div><dt>Viraj</dt><dd><a href="https://www.imdb.com/name/nm18909184/" target="_blank" rel="noopener">Rochak Singh Choudhary</a></dd></div>
+        <div><dt>Sana</dt><dd><a href="https://www.imdb.com/name/nm17468278/" target="_blank" rel="noopener">Gayatri Godbole</a></dd></div>
+        <div><dt>Heenu</dt><dd><a href="https://www.imdb.com/name/nm18909182/" target="_blank" rel="noopener">Shreya Tinkhede</a></dd></div>
+        <div><dt>Harsh</dt><dd><a href="https://www.imdb.com/name/nm18909185/" target="_blank" rel="noopener">Rishi Agarwal</a></dd></div>
+        <div><dt>Ashwin</dt><dd><a href="https://www.imdb.com/name/nm17509501/" target="_blank" rel="noopener">Anurag Awasthi</a></dd></div>
+        <div><dt>Driver</dt><dd><a href="https://www.imdb.com/name/nm13480378/" target="_blank" rel="noopener">Ashish Bisht</a></dd></div>
+        <div><dt>Lakhan</dt><dd><a href="https://www.imdb.com/name/nm16355018/" target="_blank" rel="noopener">Dhaval Doshi</a></dd></div>
+        <div><dt>Business owner</dt><dd><a href="https://www.imdb.com/name/nm11709653/" target="_blank" rel="noopener">Parag Kilche</a></dd></div>
+        <div><dt>Abhishek</dt><dd><a href="https://www.imdb.com/name/nm17511696/" target="_blank" rel="noopener">Aman Mujawar</a></dd></div>
+        <div><dt>Prajakta</dt><dd><a href="https://www.imdb.com/name/nm17509885/" target="_blank" rel="noopener">Prarthanaa Munde</a></dd></div>
+        <div><dt>Street boy</dt><dd><a href="https://www.imdb.com/name/nm17509973/" target="_blank" rel="noopener">Yash Nagore</a></dd></div>
+        <div><dt>Shreya</dt><dd><a href="https://www.imdb.com/name/nm19163393/" target="_blank" rel="noopener">Shifa Shaikh</a></dd></div>
+        <div><dt>Naina</dt><dd><a href="https://www.imdb.com/name/nm17114356/" target="_blank" rel="noopener">Dhanashree Jamkar</a></dd></div>
+        <div><dt>Also featuring</dt><dd><a href="https://www.imdb.com/name/nm17509490/" target="_blank" rel="noopener">Farzad Sarosh Limathwala</a><br><a href="https://www.imdb.com/name/nm18909183/" target="_blank" rel="noopener">Sunil Behere</a><br>Ankit Sharma</dd></div>
+      </dl>
+      <div class="roll-company">
+        <img src="assets/img/logo/edge-of-madnesss.webp" width="800" height="363" alt="An Edge of Madnesss Entertainment production" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 13 / Contact -->
+  <section class="chapter" id="contact" data-icon="plane" data-phase="red" data-label="13 / Contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <p class="label">13 / Contact</p>
+      <h2 id="contact-h">Let's take this <em>madness further.</em></h2>
+      <div class="press-grid">
+        <dl class="contact">
+          <div>
+            <dt>Writer / Director / Editor / Co-producer</dt>
+            <dd>Saurabh Sudhir Doke<br><a href="mailto:sourbhdoke@gmail.com">sourbhdoke@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>Production house</dt>
+            <dd>Edge of Madnesss Entertainment
+              <span class="socials">
+              <a href="https://www.instagram.com/edgeofmadnesss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+              <a href="https://www.youtube.com/@EdgeofMadnesssEntertainment" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>YouTube</a>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>The film</dt>
+            <dd class="socials"><a href="https://www.imdb.com/title/tt45703847/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2.5" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.4" fill="#000" textLength="17" lengthAdjust="spacingAndGlyphs">IMDb</text></svg>IMDb</a></dd>
+          </div>
+          <div>
+            <dt>Screenings</dt>
+            <dd>Festival and release details will be announced on the Edge of Madnesss Instagram.</dd>
+          </div>
+        </dl>
+        <div>
+          <h3>Press kit</h3>
+          <p>High-resolution stills, character images, posters and logos for coverage of the film.</p>
+          <a class="btn" href="assets/press/the-night-has-come-for-us-press-kit.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download press kit (ZIP, 16 MB)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="logos">
+    <img src="assets/img/logo/title-480.webp" width="480" height="415" alt="The Night Has Come For Us" loading="lazy">
+    <img src="assets/img/logo/edge-of-madnesss.webp" width="800" height="363" alt="Edge of Madnesss" loading="lazy">
+  </div>
+  <small>&copy; 2026 Edge of Madnesss Entertainment. All rights reserved.</small>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

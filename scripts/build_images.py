@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the web-ready images for both site versions.
+"""Build the web-ready images for the website.
 
 Usage:
     python3 scripts/build_images.py <source_dir> [--bts <dir>] [--deck <dir>]

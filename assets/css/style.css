@@ -1,18 +1,18 @@
-/* The Night Has Come For Us — "One Night" version
+/* The Night Has Come For Us — official website
    Follows the director's pitch deck slide by slide. As you scroll, the
    page's colour grade follows the film's own palettes (the deck's
    "Visual language" slides): the warmth of a gathering, the night
    outside, the unsettling details, and the red of the criminal world.
    In the header, a small icon changes with each section. */
 
-@font-face { font-family: "Oswald"; src: url("../assets/fonts/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Oswald"; src: url("../assets/fonts/oswald-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Lato"; src: url("../assets/fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Lato"; src: url("../assets/fonts/lato-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Lato"; src: url("../assets/fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/lato-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 /* Registered so the colour grade can animate between phases. */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #0d0907; }
@@ -318,6 +318,7 @@ button.polaroid { cursor: pointer; }
 .contact { display: grid; gap: 1.6rem; margin: 0; }
 .contact dt { font: 500 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
 .contact dd { margin: 0; font-size: 1.12rem; }
+.contact dd .socials { margin-top: .8rem; }
 .contact a { text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .socials { display: flex; flex-wrap: wrap; gap: .7rem; }
 .socials a { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: .7rem 1rem; text-decoration: none; font: 500 .8rem/1 var(--head); letter-spacing: .14em; text-transform: uppercase; }
