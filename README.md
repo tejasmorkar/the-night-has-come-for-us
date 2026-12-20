@@ -35,7 +35,7 @@ The originals (from the production's Google Drive) are not committed because the
 python3 scripts/build_images.py "/path/to/website" --bts /path/to/bts --deck /path/to/deck-images
 ```
 
-`/path/to/website` is the unzipped Drive folder. The script needs Pillow and NumPy. It writes responsive WebP renditions (640/1280/1920 px for stills), transparent logos, the social share image (`og-image.jpg`), favicons and the press kit ZIP. `--bts` and `--deck` are folders of images extracted from the pitch deck PDF with `pdfimages -j`: the behind-the-scenes photos (page 14) and the slide images that are not in the Drive folder (listed in `DECK_ONLY` in the script). These are lower resolution. Stills 20 to 22 are deliberately left out (`EXCLUDED_STILLS`) because they give away the ending.
+`/path/to/website` is the unzipped Drive folder, plus `kabir 2.jpg` and `arrivals.jpg`, which the production sent separately. The script needs Pillow and NumPy. It writes responsive WebP renditions (640/1280/1920 px for stills), transparent logos, the social share image (`og-image.jpg`), favicons and the press kit ZIP. `--bts` and `--deck` are folders of images extracted from the pitch deck PDF with `pdfimages -j`: the behind-the-scenes photos (page 14) and the slide images that are not in the Drive folder (listed in `DECK_ONLY` in the script). These are lower resolution. Stills 20 to 22 are deliberately left out (`EXCLUDED_STILLS`) because they give away the ending.
 
 Image tags in the HTML list every rendition in `srcset`. When adding a new still, copy an existing `<img>` and change the file names.
 

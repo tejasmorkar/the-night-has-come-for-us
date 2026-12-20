@@ -151,7 +151,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .profile__art { position: relative; max-width: 420px; margin-inline: auto; width: 100%; }
 .profile__poster { display: block; box-shadow: 0 30px 80px rgba(0,0,0,.6); rotate: 1.5deg; }
 .profile__poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
-.invitation { position: absolute; left: -14%; bottom: -9%; width: min(270px, 66%); padding: 0; border: 0; background: none; font: inherit; color: #2a1a12; cursor: pointer; rotate: -5deg; perspective: 1000px; transition: rotate .5s cubic-bezier(.3,1.5,.5,1); }
+/* Sits off the poster's left edge, clear of the faces */
+.invitation { position: absolute; left: -52%; top: 36%; width: min(270px, 64%); padding: 0; border: 0; background: none; font: inherit; color: #2a1a12; cursor: pointer; rotate: -5deg; perspective: 1000px; transition: rotate .5s cubic-bezier(.3,1.5,.5,1); }
 .invitation:hover { rotate: -2deg; }
 .invitation__inner { display: grid; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .invitation[aria-pressed="true"] .invitation__inner { transform: rotateY(180deg); }
@@ -165,7 +166,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .invitation__sub { font-size: .82rem; color: #4a3428; }
 .invitation__turn { margin-top: .8rem; font: 500 .56rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #8a5a3c; opacity: .8; }
 .invitation__back-title { font: italic 400 1.7rem/1.1 var(--serif); color: #ff5a4a; }
-@media (max-width: 880px) { .invitation { left: -4%; } }
+@media (max-width: 880px) { .invitation { position: relative; left: auto; top: auto; display: block; width: min(260px, 70%); margin: -1.4rem 0 0 auto; } }
 
 /* ---------- 03 / Trailer ---------- */
 .trailer { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 40px 120px -20px color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -273,10 +274,12 @@ button.polaroid { cursor: pointer; }
 .outside a { display: block; overflow: hidden; background: var(--surface); }
 .outside img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
 .outside a:hover img { transform: scale(1.04); }
-.outside .a { grid-column: 1 / 9; aspect-ratio: 2 / 1; }
-.outside .b { grid-column: 9 / 13; aspect-ratio: 1 / 1; align-self: end; }
-.outside .c { grid-column: 2 / 7; aspect-ratio: 4 / 3; }
-.outside .d { grid-column: 7 / 13; aspect-ratio: 2 / 1; align-self: start; margin-top: 3rem; }
+/* Every frame keeps the film's 2:1 shape; only the placement is offset */
+.outside a { aspect-ratio: 2 / 1; }
+.outside .a { grid-column: 1 / 8; }
+.outside .b { grid-column: 8 / 13; align-self: end; }
+.outside .c { grid-column: 2 / 7; }
+.outside .d { grid-column: 7 / 13; align-self: start; margin-top: 3rem; }
 @media (max-width: 700px) { .outside .a, .outside .b, .outside .c, .outside .d { grid-column: 1 / -1; aspect-ratio: 2 / 1; margin: 0; } }
 
 /* ---------- 10 / Production journey ---------- */

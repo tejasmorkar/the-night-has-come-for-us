@@ -37,6 +37,9 @@ CHARACTERS = {
     "kabir.jpg": "kabir",
     "sana.jpg": "sana",
     "viraj.jpg": "viraj",
+    # Sent separately by the production (clearer than the deck versions)
+    "kabir 2.jpg": "kabir-2",
+    "arrivals.jpg": "arrivals",
 }
 # Stills kept off the site and out of the press kit: they show the film's
 # ending (the deck's "Breakdown" slide) or its violence.
@@ -48,9 +51,6 @@ DECK_ONLY = {
     "p03-007.jpg": "logline-mask",      # 02 / Logline
     "p05-002.jpg": "setup",             # 04 / Treatment: The setup
     "p05-004.jpg": "other-world",       # 04 / Treatment: The other world
-    "p08-004.jpg": "kabir-2",           # 06 / Faces of the night
-    "p08-010.jpg": "arrivals",          # 06 / Faces of the night
-    "p08-011.jpg": "doorstep",          # 06 / Faces of the night
     "p11-012.jpg": "gathering-room",    # 09 / The warmth of a gathering
     "p11-013.jpg": "gathering-bottle",  # 09 / The warmth of a gathering
 }
