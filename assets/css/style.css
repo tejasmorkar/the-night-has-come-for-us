@@ -83,6 +83,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .sigil.is-changing svg { animation: swap .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes swap { 0% { transform: scale(.3) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (max-width: 1100px) { .hud__label { min-width: 0; } }
+@media (max-width: 359px) { .hud__label { display: none; } }
 @media (max-width: 640px) {
   .hud { height: 58px; background: linear-gradient(var(--bg) 55%, color-mix(in srgb, var(--bg) 80%, transparent) 80%, transparent); }
   .hud__title span, .hud__link { display: none; }
@@ -129,14 +130,14 @@ main, .site-footer { position: relative; z-index: 1; }
 .hero__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .32; filter: saturate(1.1) blur(1px); }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 45%, transparent, var(--bg) 85%), linear-gradient(transparent 60%, var(--bg)); }
 .hero__pre { font: 500 .75rem/1.4 var(--head); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.5rem; }
-.hero h1 img { width: min(500px, 76vw); margin: 0 auto; filter: drop-shadow(0 10px 40px rgba(0,0,0,.7)); }
+/* scales with the screen's height too, so the whole cover fits on short laptops */
+.hero h1 img { width: clamp(170px, calc((100svh - 480px) * 1.16), min(500px, 76vw)); margin: 0 auto; filter: drop-shadow(0 10px 40px rgba(0,0,0,.7)); }
 .hero__line { font-size: clamp(1.05rem, 1.6vw, 1.2rem); margin: 1.8rem auto .3rem; }
 .hero__credit { font: 500 .72rem/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 2.2rem; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
-.hero__cue { position: absolute; bottom: 1.6rem; left: 50%; translate: -50% 0; font: 500 .68rem/1 var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: .7rem; }
-.hero__cue::after { content: ""; width: 1px; height: 40px; background: linear-gradient(var(--accent), transparent); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+.hero__cue { margin: 1.8rem auto 0; width: max-content; font: 500 .68rem/1 var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+.hero__cue::after { content: ""; width: 1px; height: 30px; background: linear-gradient(var(--accent), transparent); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
 @keyframes cue { 0%, 100% { transform: scaleY(.2); opacity: .3; } 50% { transform: scaleY(1); opacity: 1; } }
-@media (max-height: 700px) { .hero__cue { display: none; } }
 
 /* ---------- 01 / Film profile ---------- */
 .profile { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
@@ -151,8 +152,10 @@ main, .site-footer { position: relative; z-index: 1; }
 .profile__art { position: relative; max-width: 420px; margin-inline: auto; width: 100%; }
 .profile__poster { display: block; box-shadow: 0 30px 80px rgba(0,0,0,.6); rotate: 1.5deg; }
 .profile__poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
-/* Sits off the poster's left edge, clear of the faces */
-.invitation { position: absolute; left: -52%; top: 36%; width: min(270px, 64%); padding: 0; border: 0; background: none; font: inherit; color: #2a1a12; cursor: pointer; rotate: -5deg; perspective: 1000px; transition: rotate .5s cubic-bezier(.3,1.5,.5,1); }
+/* Tucked under the poster's bottom-right corner, in the normal flow of the
+   page: it never floats over text, and only overlaps the poster's lower edge
+   (shirts and a vest), never a face, at any screen size. */
+.invitation { position: relative; z-index: 2; display: block; margin: -1.8rem 0 0 auto; width: min(260px, 68%); padding: 0; border: 0; background: none; font: inherit; color: #2a1a12; cursor: pointer; rotate: -5deg; perspective: 1000px; transition: rotate .5s cubic-bezier(.3,1.5,.5,1); }
 .invitation:hover { rotate: -2deg; }
 .invitation__inner { display: grid; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .invitation[aria-pressed="true"] .invitation__inner { transform: rotateY(180deg); }
@@ -166,7 +169,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .invitation__sub { font-size: .82rem; color: #4a3428; }
 .invitation__turn { margin-top: .8rem; font: 500 .56rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #8a5a3c; opacity: .8; }
 .invitation__back-title { font: italic 400 1.7rem/1.1 var(--serif); color: #ff5a4a; }
-@media (max-width: 880px) { .invitation { position: relative; left: auto; top: auto; display: block; width: min(260px, 70%); margin: -1.4rem 0 0 auto; } }
+
 
 /* ---------- 03 / Trailer ---------- */
 .trailer { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 40px 120px -20px color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -238,7 +241,7 @@ button.polaroid { cursor: pointer; }
 .polaroid__actor--group { font-size: .78rem; }
 .polaroid__back .polaroid__who { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
 .guests-hint { margin-top: 2.2rem; font: 500 .72rem/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: center; }
-@media (max-width: 1000px) { .guest-list { grid-template-columns: repeat(3, 1fr); row-gap: 2.5rem; } .guest-list li { margin-top: 0; } .guests { padding-top: 0; } .string { display: none; } }
+@media (max-width: 1000px) { .guest-list { grid-template-columns: repeat(3, 1fr); column-gap: 1.8rem; row-gap: 2.5rem; } .guest-list li { margin-top: 0; } .guest-list .polaroid { rotate: calc(var(--tilt, 0deg) * .5); } .guests { padding-top: 0; } .string { display: none; } }
 @media (max-width: 640px) {
   .guest-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.2rem; padding: 26px 1.25rem 2rem; margin-inline: -1.25rem; scrollbar-width: none; }
   .guest-list::-webkit-scrollbar { display: none; }
